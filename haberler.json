@@ -1,20 +1,6 @@
 {
- "guncellendi": "2026-12-04T16:22:34.641833+00:00",
+ "guncellendi": "2026-12-04T19:28:35.903277+00:00",
  "haberler": [
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Bursa kıyıları",
-   "bolge": "Marmara",
-   "lat": 40.4,
-   "lon": 28.9,
-   "baslik": "Balıkçılar hamsilere ulaşamıyor!",
-   "kaynak": "Bursada Bugün",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOU1pPSll0MzhlSTJ5Uy1xWllsRWtVclZ5NlFOR3FzbDZvbUQ2ZmJnZW1BSVFDRFlGM21xWnlqV2liR2haSzFidXlUWEpiUmZUYjBoNlRIdDcwU1NIaFJrZmlnTjVuNnNBdXdGN2o0cXdQVExOU2F2YzhOSjJrY2hmZnUzQkNtTkNN0gGIAUFVX3lxTE5TWk9KWXQzOGVJMnlTLXFaWWxFa1VyVnk2UU5HcXNsNm9tRDZmYmdlbUFJUUNEWUYzbXFaeWpXaWJHaFpLMWJ1eVRYSmJSZlRiMGg2VEh0NzBTU0hoUmtmaWdONW42c0F1d0Y3ajRxd1BUTE5TYXZjOE5KMmtjaGZmdTNCQ21OQ00?oc=5",
-   "tarih": "2026-12-04T11:58:11+00:00",
-   "tur": "haber"
-  },
   {
    "baliklar": [
     "Levrek"
@@ -175,6 +161,21 @@
   },
   {
    "baliklar": [
+    "Palamut",
+    "Hamsi"
+   ],
+   "yer": "Samsun",
+   "bolge": "Karadeniz",
+   "lat": 41.3,
+   "lon": 36.33,
+   "baslik": "Samsun'da balık fiyatları: Palamut azaldı, hamsi 300 TL oldu",
+   "kaynak": "Gerçek Taraf",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTlNCdmZ6Nm9acUZPMHIzME5qS0RITXk0dUdIWWVRalFGXzJFV2R6NzdZX0x2RnJtX0h3bUtWeGxUMmFnTy1wcXItbWo0M0FGQ1VXLU9nTS1LVi1lSDktNElmV3IzZ3hyeGpiMlBzME1KcnNTdHctZGhleGxSQ2s1MVltTEJTbXVUSUt3S2RNM3hFN0E?oc=5",
+   "tarih": "2026-11-30T14:59:01+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
     "Hamsi"
    ],
    "yer": "Zonguldak",
@@ -331,35 +332,6 @@
   },
   {
    "baliklar": [
-    "Palamut",
-    "Hamsi"
-   ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Sinop'ta palamut bolluğu hamsiyi vurdu!",
-   "kaynak": "Sinop Flaş Haber",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM2VvNlBNX3dfT0xDWnlLajZXNVp0Umt0WXJnS2VpblZPQ3A3SjBGVVlYV3NleFZNOWdnUFU3OVJoSmJaXzluYklsUVpVOWNxbzlpUDJtcklJSVdyMl9DaHdNeV9xLTF5dDBHUnYtN08tSDBBWlBtNEhTXzRBLTB4eg?oc=5",
-   "tarih": "2026-11-28T08:20:10+00:00",
-   "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Ordu",
-   "bolge": "Karadeniz",
-   "lat": 40.99,
-   "lon": 37.88,
-   "baslik": "Hamsi Balıkçıları da Tüketicileri de Mutsuz Etti",
-   "kaynak": "Ordu Yorum Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqaDVhbkhBYVRhdnlYVjJBN21XdXJsNW1qWm9DMk14aHVodVI0Vk9KaDY1MnExRF9wR3g2c2lSSjRaOFAwTjFyd3ZSVFJENG8tRjlCVTlWYnQwcWhzUHJTZ3ZTWE1ldktyQ1R0bWh5R0xvVjZfZ083T21vaERIdEU?oc=5",
-   "tarih": "2026-11-28T07:58:00+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "Hamsi"
    ],
    "yer": "Sinop",
@@ -371,20 +343,6 @@
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYWxsR2RPUXdtQTg4cGYwVGdTYlFtdlZpbW9haXVRczRVNEV5dVk0YVhBTE16bUxXZnhnbllpa3ZqQXNFNG1Edzdua2pIamthbkw0NzAwbk9tbEZ5SmltcWtMM3lUTDdhZWxpd3N3VjFYd2k3clBTOGJMVWpVa1g0MVBhdw?oc=5",
    "tarih": "2026-11-28T06:41:00+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Sinop’ta hamsinin kilosu 250 liraya çıktı",
-   "kaynak": "Hey Haber",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZnpaUC15RktncGJtTU9jNk53QzJDQ184dWEyczM1LURqUUxVU2pyN1FiR1E4WmV1X2NUcjdkdFZ6WVZfU2VLUUNrZ2Rvazg2ZVZ2MUJXci1hUEh0eGRNaFlSRzdNbjA4anBUal9ZUGNkcDZaeTd6R3V6U2pNZ0o0TjRaSQ?oc=5",
-   "tarih": "2026-11-28T03:59:20+00:00",
-   "tur": "piyasa"
   },
   {
    "baliklar": [
@@ -403,45 +361,18 @@
   },
   {
    "baliklar": [
+    "Palamut",
     "Hamsi"
    ],
    "yer": "Sinop",
    "bolge": "Karadeniz",
    "lat": 42.02,
    "lon": 35.15,
-   "baslik": "Sinop’ta hamsinin kilosu kaç TL? 27 Kasım tezgâh fiyatı",
-   "kaynak": "Haberci TV",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZlVIaFh2cTdPeFlhS0t3VTlNRVBKUnI1Tm9SUlNDSTVlS1luNEk3MVp0WTF1UDdIWklQUTBpeUk3dG56TWZlVlF4Xzl0aWVsNVlYSGIwRlZfR3R1UDhqWTFFM29KcjA2X0VrV2hqbkJnV3VONzIxc2RycWtJMGI1NU9TYVNKb2pRNGc?oc=5",
-   "tarih": "2026-11-27T19:20:00+00:00",
+   "baslik": "Karadeniz'de palamut bolluğu hamsiyi azalttı, Sinop'ta kilosu 250 liradan satılıyor",
+   "kaynak": "Son Dakika",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWnkzMXRHSWFscWUyV2NQZXRSOXUwZUppS3FobVAwcWVVNTdTdjViNDBrdnhoa0hrT2o2SklMNW5FUndLWjZWYk90WlpvRGZ5d1ZmTXVadE5HX2NyUF80V284dktLbUJ5SlVOc3A4Ri1fd2lJYno5Q0F5SnZXQTYyMnlFUllreWYxOFlHZTNCMEFLVm94TnhScXdVOXBTMXpV0gGcAUFVX3lxTE1DajVvWUlwbTIzYWNfS0w0ZjlqWjlHMlRMMTg5dk1GNkQ0bTBvV3hyeVZsQ1BPN3l4UVAwVnY2aHFoOXBCQl96dHVVVnNoZ3BfdjM0c0hhMW1JSnQtay1ISHVZcUp2VXhsdDJ4bVVxSEZJeTY3VmtiRlloc2N2SU11cDdGalY0b0tzN3cxamhucEZwd0dscWlGeHVVOQ?oc=5",
+   "tarih": "2026-11-27T13:15:05+00:00",
    "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Sinoplu balıkçılar hamsi avında sezonun kalanından umutlu değil",
-   "kaynak": "Aydınlık",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZmxwVzlRbWF4eG1QNXNMRUZkY1ByYmRTMW5RRnphTXRiTk8yUFJkQ1duZHFEZzFqaG1hcUstV05YdEFPV0x5WG1vS29iRS1WMDhWaC1KdlVUM203cXFCN19KR2taVUpfSUhmcnBLRHV2RnJ4TkdKMVdCbUNzYTdzQkdpbHpnMXB5ZkFsNUgxR2Vad2lmMEFXWk9pWGNIbW8?oc=5",
-   "tarih": "2026-11-27T16:02:09+00:00",
-   "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Karadeniz'de 80 Yılın Rekoru Kırıldı! Palamut Bolluğu Balıkçıları Şaşırttı | Sinop Haberleri",
-   "kaynak": "Yeni Şafak",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWTl6Q0hpNjdBcDhNQVM5X2FRenVPVFk4SFlfeTUwZWM3cVVNRjlKSUFrdTBveXVqUGRNYmRfSWV0UUFPTU8xUTFscnBzdExTc184T21vTzNpOVV6eUJhc1NxOGNhRkdvVG8xSE8xUmFkazlvWm50clZ2Unp5UVVUZXJnc1JaUExHQ1FBQ1ptU1BhNTBXcDdpMzNaWjZzNndVS3BtSVYweFpjM0JoTkZfUEtVNUM4TjdwU3o1SQ?oc=5",
-   "tarih": "2026-11-26T15:51:45+00:00",
-   "tur": "haber"
   },
   {
    "baliklar": [
@@ -455,6 +386,20 @@
    "kaynak": "Kocaeli Denge",
    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTGxZUVpzRmpuemVMRUF4Z0VNZUVyd3hKd1A2UlphYXhlaHM3VXB1UUtHMV9XbVFoTGVFYjRKRVZBdDMxRW5kZkd2aVMzNDNCTTRldlA2LUVnNEt5U0xOVGU2NGk2bDV6M2E3dzB1TnpIVEp4QVg1MEt6X0lPZWltdUJ3MjRqYm9kOV9LbjM5MDI1Q2N5R3dNQkhMbGt6aFA3U2RpX2U5ME94Q2NpVVpQMjcydFJfOC1URV8wVVFod3IydHVtRnfSAcsBQVVfeXFMTkN2TmlZc19jQW1mcHZpVmZMOVVsYUFtdlBlcHo1RVRNbnpoeWxpU19ZeWE3UFRDT1JwM1EyOU1lYzE5NmxVYjk5XzBITTFEMVBnLUs4ZHFQWFlSM0xGQTktZXp4V1M4QXM0VTVzTTZlTUlheHQ1eFZMejhRaUxkQWFGSS1sQlpKVUJndnBZMlRyWm5FdURySTgweGl3c3h3UWxTNE5LdmtwNU5OZ0VEMjhDYTUxNl8yXzh3UmRhNi1ZX2VCQ2JRdjZ2eGc?oc=5",
    "tarih": "2026-11-25T15:47:00+00:00",
+   "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Sinop",
+   "bolge": "Karadeniz",
+   "lat": 42.02,
+   "lon": 35.15,
+   "baslik": "Sinop’ta bu sezon palamut bolluğu balıkçıları sevindirdi",
+   "kaynak": "Canlı Gaste",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdmtDck9UMkVQTEN5Q1A5STNudmxkUXNZaHF6NVhlaWFtQ19oUmNscGUtY092V2Ewb0JnQ25JNHNqcEZwNGhBYlgzWWZDUEI1Ym1ab0RwdDR3M2k5ckxRbnNDdkM4WmtMYnB2RzdKSENlWmRmUm40TmktNFJsU3lFeGZ5MnZRaXhFUTBLWDYydnFtNUhXWmc?oc=5",
+   "tarih": "2026-11-25T08:00:00+00:00",
    "tur": "haber"
   },
   {
