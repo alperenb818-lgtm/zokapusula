@@ -57,7 +57,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .alt{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:#061520f2;backdrop-filter:blur(12px);display:flex;border-top:1px solid var(--cizgi);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
 .alt button{background:none;border:0;color:var(--soluk);font-size:11px;flex:1;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
 .alt button svg{width:22px;height:22px}.alt button.aktif{color:var(--altin)}
-#harita{height:calc(100vh - 250px);min-height:360px;border-radius:20px;overflow:hidden;border:1px solid var(--cizgi)}
+#harita{position:relative;z-index:1;height:calc(100vh - 250px);min-height:360px;border-radius:20px;overflow:hidden;border:1px solid var(--cizgi)}
 .leaflet-container{background:#0a1f2d;font-family:inherit}
 .pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 10px #0008}
 .pin b{transform:rotate(45deg);font-size:12px;color:#06202F;font-weight:800}
@@ -87,9 +87,9 @@ label{font-size:12px;color:var(--soluk)}
 .bilgi{font-size:13px;background:#4FB3E81a;color:#a9dcf7;border-radius:14px;padding:11px 13px;margin-bottom:12px;display:flex;gap:8px;line-height:1.45}
 .iskelet{height:110px;border-radius:20px;background:linear-gradient(90deg,var(--y1),var(--y2),var(--y1));background-size:200%;animation:parla 1.2s infinite;margin-bottom:12px}
 @keyframes parla{to{background-position:-200% 0}}
-.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-20px);width:calc(100% - 24px);max-width:436px;background:#F4F7F9;color:#071A26;border-radius:18px;padding:12px;display:flex;gap:10px;font-size:13px;z-index:999;box-shadow:0 10px 30px #0009;transition:.3s;opacity:0;pointer-events:none}
+.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-20px);width:calc(100% - 24px);max-width:436px;background:#F4F7F9;color:#071A26;border-radius:18px;padding:12px;display:flex;gap:10px;font-size:13px;z-index:999;box-shadow:0 10px 30px #0009;transition:.3s;opacity:0;pointer-events:none;z-index:3000}
 .toast.goster{opacity:1;transform:translate(-50%,0)}.toast img{width:36px;height:36px;border-radius:9px}
-.perde{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:900}
+.perde{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:2000}
 .perde.acik{display:flex}.perde .ic{background:var(--bg);width:100%;max-width:460px;border-radius:26px 26px 0 0;padding:10px 18px 24px;max-height:88vh;overflow:auto;animation:cik .25s ease}
 @keyframes cik{from{transform:translateY(40px);opacity:0}}
 .tutamac{width:40px;height:5px;border-radius:3px;background:#ffffff30;margin:0 auto 14px}
@@ -328,15 +328,21 @@ function gunHesap(v,g){
  return {s,ort,gd,gb,pencere:en};
 }
 // balık olasılığı %
-function balikOran(b,ay,sst,gunPuan,sekil){
- let mev= b[2].includes(ay)?1: b[3].includes(ay)?0.55:0; if(!mev)return 0;
+// bolluk: o balığın genelde ne kadar kolay/çok çıktığı (0-1)
+const BOLLUK={"İstavrit":1,"Kefal":.95,"Hamsi":.95,"İskorpit":.75,"Lüfer":.85,"Palamut":.85,"Mezgit":.8,"Sarıgöz":.7,"Karagöz":.65,"Çipura":.6,"Levrek":.55,"Kalamar":.65,"Zargana":.75,"Barbunya":.7,"Mercan":.55,"Mırmır":.6,"Akya":.45,"Sinarit":.4,"Kalkan":.4};
+const ZAMAN_SAAT={safak:[5,6,7,8,9],aksam:[16,17,18,19,20],gece:[20,21,22,23,0,1,2,3],gun:[]};
+function balikOran(b,ay,sst,gunPuan,sekil,pencere){
  if(b[4]!='ikisi'&&b[4]!=sekil)return 0;
- let su=1; if(sst!=null){const mn=+b[7],mx=+b[8]; su= sst>=mn&&sst<=mx?1: Math.max(0.25,1-Math.min(Math.abs(sst-mn),Math.abs(sst-mx))/6)}
- const g=0.35+gunPuan/150;
- return Math.min(95,Math.round(mev*su*g*100));
+ let mev=0; const k=b[2].indexOf(ay);
+ if(k>=0){const orta=(b[2].length-1)/2; mev=b[2].length>=12?0.8:1-Math.abs(k-orta)/(b[2].length+1)*0.5}
+ else if(b[3].includes(ay))mev=0.5; if(!mev)return 0;
+ let su=1; if(sst!=null){const mn=+b[7],mx=+b[8],o=(mn+mx)/2; su= sst>=mn&&sst<=mx?1-Math.abs(sst-o)/(mx-mn)*0.3: Math.max(0.2,0.85-Math.min(Math.abs(sst-mn),Math.abs(sst-mx))/6)}
+ let z=1; if(pencere&&ZAMAN_SAAT[b[9]].length){z=ZAMAN_SAAT[b[9]].includes(pencere.b)?1.08:0.9}
+ const g=0.4+gunPuan/140;
+ return Math.max(0,Math.min(95,Math.round(mev*su*z*g*(BOLLUK[b[0]]||.6)*105)));
 }
-function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil){
- return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>({b,oran:balikOran(b,ay,sst,gp,sekil)})).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
+function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil,pen=null){
+ return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>({b,oran:balikOran(b,ay,sst,gp,sekil,pen)})).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
 }
 const zamanYazi={safak:'Şafakta',aksam:'Gün batımında',gece:'Gece',gun:'Gün boyu'};
 const km=(a,o,b,c)=>{const R=6371,d=x=>x*Math.PI/180,x=Math.sin(d(b-a)/2)**2+Math.cos(d(a))*Math.cos(d(b))*Math.sin(d(c-o)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -384,7 +390,7 @@ function bugunCiz(){
  const sst=sstAl(veri,i), dalga=h.wave?.[i], [rz,rb]=ruzgar(h.wind_speed_10m[i]), [rh]=ruzgar(h.wind_gusts_10m[i]);
  const dp=h.surface_pressure[i]-h.surface_pressure[Math.max(0,i-3)];
  const ay=new Date(veri.daily.sunrise[seciliGun]).getMonth()+1, af=ayEvresi(r.gd);
- const bl=baliklar(y[1],ay,sst,r.ort);
+ const bl=baliklar(y[1],ay,sst,r.ort,ayar.sekil,r.pencere);
  const e=[];
  e.push(h.wind_speed_10m[i]<16?['art','Rüzgâr hafif']:h.wind_speed_10m[i]<25?['','Rüzgâr orta']:['eks','Rüzgâr sert']);
  e.push(yg<0.5?['art','Yağış yok']:['eks',`${yg.toFixed(1)} mm yağış`]);
@@ -451,7 +457,7 @@ async function haritaAc(){
   $('siralama').innerHTML='<div class="iskelet" style="height:60px"></div><div class="iskelet" style="height:60px"></div>';
   try{
    const t=await getir(YERLER.map(y=>y[2]).join(','),YERLER.map(y=>y[3]).join(','),1);
-   t.forEach((v,k)=>{const g=gunHesap(v,0);const sst=sstAl(v,new Date().getHours());yerPuan[k]={p:g.ort,sst,pen:g.pencere,bl:baliklar(YERLER[k][1],new Date().getMonth()+1,sst,g.ort),rz:v.hourly.wind_speed_10m[new Date().getHours()]}});
+   t.forEach((v,k)=>{const g=gunHesap(v,0);const sst=sstAl(v,new Date().getHours());yerPuan[k]={p:g.ort,sst,pen:g.pencere,bl:baliklar(YERLER[k][1],new Date().getMonth()+1,sst,g.ort,ayar.sekil,g.pencere),rz:v.hourly.wind_speed_10m[new Date().getHours()]}});
   }catch(e){$('siralama').innerHTML='<div class="uyari">Puanlar alınamadı.</div>';return}
  }
  isaretle(); listele();
