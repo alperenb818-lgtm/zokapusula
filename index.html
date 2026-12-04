@@ -110,6 +110,7 @@ label{font-size:12px;color:var(--soluk)}
   <div class="harita-ust">
    <button class="cip" onclick="konumum()"><svg class="i"><use href="#i-hedef"/></svg>Yakınımdakiler</button>
    <button class="cip aktif" id="f-tumu" onclick="filtre(null)">Tüm balıklar</button>
+   <button class="cip aktif" id="f-haber" onclick="haberGoster=!haberGoster;this.classList.toggle('aktif',haberGoster);haberIsaretle()">📰 Haberler</button>
    <select id="f-balik" class="cip" style="margin:0;width:auto;padding:8px 12px" onchange="filtre(this.value)"><option value="">Balığa göre…</option></select>
   </div>
   <div id="harita"></div>
@@ -164,6 +165,8 @@ label{font-size:12px;color:var(--soluk)}
  <div style="flex:1"><label>En büyük (cm)</label><input id="avBoy" type="number" placeholder="ör. 32"></div></div>
  <label>Not</label><textarea id="avNot" rows="2" placeholder="Takım, yem, saat…"></textarea>
  <button class="btn" onclick="avKaydet()">Kaydet</button></div></div>
+
+<div class="perde" id="p-test" onclick="if(event.target==this)kapat('p-test')"><div class="ic"><div class="tutamac"></div><div id="testIc"></div></div></div>
 
 <div class="toast" id="toast"><img src="logo.svg" alt=""><div id="toastYazi"></div></div>
 
@@ -341,8 +344,18 @@ function balikOran(b,ay,sst,gunPuan,sekil,pencere){
  const g=0.4+gunPuan/140;
  return Math.max(0,Math.min(95,Math.round(mev*su*z*g*(BOLLUK[b[0]]||.6)*105)));
 }
-function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil,pen=null){
- return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>({b,oran:balikOran(b,ay,sst,gp,sekil,pen)})).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
+// ---- gerçek av haberleri (haberler.json, GitHub Actions 3 saatte bir günceller) ----
+let HABERLER=[], haberZaman=null;
+async function haberYukle(){try{const r=await fetch('haberler.json?t='+Date.now());const j=await r.json();HABERLER=j.haberler||[];haberZaman=j.guncellendi}catch(e){}}
+const gunOnce=t=>Math.floor((Date.now()-new Date(t))/864e5);
+function yakinHaber(la,lo,r=60,gun=7){return HABERLER.filter(h=>gunOnce(h.tarih)<=gun&&km(la,lo,h.lat,h.lon)<=r)}
+function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil,pen=null,konum=null){
+ const yh=konum?yakinHaber(konum[0],konum[1]):[];
+ return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>{let oran=balikOran(b,ay,sst,gp,sekil,pen);
+  const h=yh.filter(x=>x.baliklar.includes(b[0]));
+  if(h.length){oran=Math.min(95,Math.max(oran,20)+(h.some(x=>x.tur=='av')?15:8)+Math.min(6,(h.length-1)*2))}
+  return {b,oran,haber:h.length};
+ }).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
 }
 const zamanYazi={safak:'Şafakta',aksam:'Gün batımında',gece:'Gece',gun:'Gün boyu'};
 const km=(a,o,b,c)=>{const R=6371,d=x=>x*Math.PI/180,x=Math.sin(d(b-a)/2)**2+Math.cos(d(a))*Math.cos(d(b))*Math.sin(d(c-o)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -390,7 +403,7 @@ function bugunCiz(){
  const sst=sstAl(veri,i), dalga=h.wave?.[i], [rz,rb]=ruzgar(h.wind_speed_10m[i]), [rh]=ruzgar(h.wind_gusts_10m[i]);
  const dp=h.surface_pressure[i]-h.surface_pressure[Math.max(0,i-3)];
  const ay=new Date(veri.daily.sunrise[seciliGun]).getMonth()+1, af=ayEvresi(r.gd);
- const bl=baliklar(y[1],ay,sst,r.ort,ayar.sekil,r.pencere);
+ const bl=baliklar(y[1],ay,sst,r.ort,ayar.sekil,r.pencere,[y[2],y[3]]);
  const e=[];
  e.push(h.wind_speed_10m[i]<16?['art','Rüzgâr hafif']:h.wind_speed_10m[i]<25?['','Rüzgâr orta']:['eks','Rüzgâr sert']);
  e.push(yg<0.5?['art','Yağış yok']:['eks',`${yg.toFixed(1)} mm yağış`]);
@@ -400,7 +413,7 @@ function bugunCiz(){
  const fz=t=>new Date(t).toTimeString().slice(0,5);
  const uyari=(h.wind_speed_10m[i]>35||(dalga>1.5&&ayar.sekil=='tekne'))?`<div class="uyari">${ik('ruzgar')}Fırtına riski: denize açılma, kıyıda dalgakıranlardan uzak dur.</div>`:'';
  const C=2*Math.PI*50;
- $('bugunIcerik').innerHTML=`${uyari}
+ $('bugunIcerik').innerHTML=`${testKart()}${uyari}
  <div class="kart hero"><div class="hero-ust">
   <div class="olcer"><svg width="118" height="118"><circle cx="59" cy="59" r="50" stroke="#ffffff14" stroke-width="10" fill="none"/>
    <circle cx="59" cy="59" r="50" stroke="${renkHex(r.ort)}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C*r.ort/100} ${C}"/></svg>
@@ -411,7 +424,7 @@ function bugunCiz(){
 
  <div class="kart"><div class="baslik"><h3>Ne alırsın?</h3><a onclick="git('harita')">Haritada gör</a></div>
   ${bl.length?bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}
-   <div class="b-orta"><b>${x.b[0]}</b><small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}<div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div>
+   <div class="b-orta"><b>${x.b[0]}</b>${x.haber?`<span class="kaynak" style="background:#3FD08A22;color:var(--yesil)">📰 ${x.haber} haber</span>`:''}<small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}<div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div>
    <div class="yuzde" style="color:${renk(x.oran*1.1)}">%${x.oran}</div></div>`).join(''):'<small style="color:var(--soluk)">Bu ay bu bölgede belirgin bir balık yok.</small>'}</div>
 
  <div class="kart"><div class="baslik"><h3>Saatlik puan</h3><span style="font-size:12px;color:var(--soluk)">${ayYazi(af)}</span></div>${grafik(r.s)}
@@ -450,20 +463,34 @@ async function haritaAc(){
   L.control.layers({'Harita':harAlt,'Uydu':uydu},null,{position:'topright'}).addTo(harita);
   harita.on('zoomend',isaretle);
   L.control.zoom({position:'bottomright'}).addTo(harita);
-  katman=L.layerGroup().addTo(harita);
+  katman=L.layerGroup().addTo(harita); haberKatman=L.layerGroup().addTo(harita);
  }
  setTimeout(()=>harita.invalidateSize(),50);
  if(!Object.keys(yerPuan).length){
   $('siralama').innerHTML='<div class="iskelet" style="height:60px"></div><div class="iskelet" style="height:60px"></div>';
   try{
    const t=await getir(YERLER.map(y=>y[2]).join(','),YERLER.map(y=>y[3]).join(','),1);
-   t.forEach((v,k)=>{const g=gunHesap(v,0);const sst=sstAl(v,new Date().getHours());yerPuan[k]={p:g.ort,sst,pen:g.pencere,bl:baliklar(YERLER[k][1],new Date().getMonth()+1,sst,g.ort,ayar.sekil,g.pencere),rz:v.hourly.wind_speed_10m[new Date().getHours()]}});
+   t.forEach((v,k)=>{const g=gunHesap(v,0);const sst=sstAl(v,new Date().getHours());yerPuan[k]={p:g.ort,sst,pen:g.pencere,bl:baliklar(YERLER[k][1],new Date().getMonth()+1,sst,g.ort,ayar.sekil,g.pencere,[YERLER[k][2],YERLER[k][3]]),rz:v.hourly.wind_speed_10m[new Date().getHours()]}});
   }catch(e){$('siralama').innerHTML='<div class="uyari">Puanlar alınamadı.</div>';return}
  }
  isaretle(); listele();
 }
 function yerSkor(k){const d=yerPuan[k];if(!d)return null;if(!balikFiltre)return d.p;const x=d.bl.find(z=>z.b[0]==balikFiltre);return x?x.oran:0}
+let haberKatman=null, haberGoster=true;
+function haberIsaretle(){
+ if(!haberKatman)return; haberKatman.clearLayers(); if(!haberGoster)return;
+ const g={}; HABERLER.filter(h=>gunOnce(h.tarih)<=14&&(!balikFiltre||h.baliklar.includes(balikFiltre))).forEach(h=>{const a=h.lat+','+h.lon;(g[a]=g[a]||[]).push(h)});
+ Object.values(g).forEach(l=>{const h=l[0];
+  L.marker([h.lat+0.06,h.lon+0.06],{icon:L.divIcon({className:'',html:`<div style="background:#fff;color:#071A26;border-radius:12px;padding:3px 7px;font-size:12px;font-weight:700;box-shadow:0 2px 8px #0006;white-space:nowrap">📰 ${[...new Set(l.flatMap(x=>x.baliklar))].slice(0,2).join(', ')}${l.length>1?' ·'+l.length:''}</div>`,iconSize:null,iconAnchor:[0,10]}),zIndexOffset:500})
+   .on('click',()=>haberYerDetay(h.yer)).addTo(haberKatman)});
+}
+function haberYerDetay(yer){
+ const l=HABERLER.filter(h=>h.yer==yer);
+ $('detayIc').innerHTML=`<h2>📰 ${yer}</h2><small style="color:var(--soluk)">Son 14 günün av haberleri</small><div class="kart" style="margin-top:12px">${l.map(haberSatir).join('')}</div>`;
+ ac('p-detay');
+}
 function isaretle(){
+ haberIsaretle();
  katman.clearLayers();
  YERLER.forEach((y,k)=>{const s=yerSkor(k);if(s==null)return;
   const m=harita.getZoom()<7
@@ -492,8 +519,9 @@ function yerDetay(k){
  <div class="izgara" style="margin-bottom:12px"><div class="kutu"><span>En iyi saat</span><b>${p2(d.pen.b)}:00</b></div>
   <div class="kutu"><span>Su</span><b>${d.sst!=null?Math.round(d.sst)+'°':'–'}</b></div><div class="kutu"><span>Rüzgâr</span><b>${ruzgar(d.rz)[0]} <small>${ruzgar(d.rz)[1]}</small></b></div></div>
  <div class="kart"><div class="baslik"><h3>Bugün balık oranları</h3><small style="color:var(--soluk);font-size:11px">Dokun → takım & yem</small></div>
- ${d.bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}<div class="b-orta"><b>${x.b[0]}</b><small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}
+ ${d.bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}<div class="b-orta"><b>${x.b[0]}</b>${x.haber?`<span class="kaynak" style="background:#3FD08A22;color:var(--yesil)">📰 ${x.haber} haber</span>`:''}<small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}
   <div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div><div class="yuzde" style="color:${renk(x.oran*1.1)}">%${x.oran}</div></div>`).join('')||'<small style="color:var(--soluk)">Belirgin balık yok</small>'}</div>
+ ${(()=>{const h=yakinHaber(y[2],y[3],60,14);return h.length?`<div class="kart"><div class="baslik"><h3>Yakındaki av haberleri</h3></div>${h.slice(0,5).map(haberSatir).join('')}</div>`:''})()}
  <div style="display:flex;gap:8px"><button class="btn" onclick="yerAyarla(${k})">7 günlük tahmin</button>
  <button class="btn ikinci" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${y[2]},${y[3]}')">Yol tarifi</button></div>`;
  ac('p-detay');
@@ -525,16 +553,30 @@ function konumum(){
 let haberMod=0;
 function haberSekme(m,b){haberMod=m;document.querySelectorAll('#s-haber .sekme button').forEach(x=>x.classList.toggle('aktif',x==b));haberCiz()}
 const zmn=g=>g<=0?'Bugün':g==1?'Dün':g+' gün önce';
+const TUR={av:['Av','#3FD08A'],piyasa:['Piyasa','#F2B544'],haber:['Haber','#4FB3E8']};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function haberSatir(h){const t=TUR[h.tur]||TUR.haber;
+ return `<div class="haber" onclick="window.open('${esc(h.link)}','_blank')" style="cursor:pointer">${balikIkon(h.tur=='av'?90:60)}<div style="flex:1;min-width:0">
+  <div><b>${h.baliklar.join(', ')}</b> · ${h.yer}<span class="kaynak" style="background:${t[1]}22;color:${t[1]}">${t[0]}</span></div>
+  <small style="display:block;color:#c9d7df;margin-top:3px;line-height:1.35">${esc(h.baslik)}</small>
+  <small style="color:var(--soluk);font-size:11px">${zmn(gunOnce(h.tarih))} · ${esc(h.kaynak)} ↗</small></div></div>`}
+let haberFiltre='hepsi';
 function haberCiz(){
- const ben=avlarim.map(a=>[a.balik,a.yer,Math.floor((Date.now()-a.t)/864e5),`${a.adet||1} adet${a.boy?' · '+a.boy+' cm':''}${a.not?' · '+a.not:''}`,'Sen']);
  if(haberMod){
   const top=avlarim.reduce((t,a)=>t+(+a.adet||1),0), tur=new Set(avlarim.map(a=>a.balik)).size, enb=Math.max(0,...avlarim.map(a=>+a.boy||0));
-  $('haberUst').innerHTML=`<div class="istat"><div class="kutu"><span>Toplam</span><b>${top}</b></div><div class="kutu"><span>Tür</span><b>${tur}</b></div><div class="kutu"><span>En büyük</span><b>${enb?enb+' cm':'–'}</b></div></div>`;
- }else $('haberUst').innerHTML=`<div class="bilgi">${ik('haber')}Forum, haber ve video başlıklarından toplanan son avlar. (Önizlemede örnek veri.)</div>`;
- const l=haberMod?ben:[...ben,...ORNEK_HABER];
- $('haberListe').innerHTML=l.length?l.map(h=>`<div class="haber" onclick="balikDetay('${h[0]}')">${balikIkon(70)}<div style="flex:1"><b>${h[0]}</b> · ${h[1]}<span class="kaynak">${h[4]}</span>
-  <small style="display:block;color:var(--soluk);margin-top:3px">${h[3]}</small><small style="color:var(--soluk);font-size:11px">${zmn(h[2])}</small></div></div>`).join('')
-  :'<div style="text-align:center;padding:20px;color:var(--soluk)">Henüz kaydın yok.<br>İlk avını ekle!</div>';
+  $('haberUst').innerHTML=testOzet()+`<div class="istat"><div class="kutu"><span>Toplam</span><b>${top}</b></div><div class="kutu"><span>Tür</span><b>${tur}</b></div><div class="kutu"><span>En büyük</span><b>${enb?enb+' cm':'–'}</b></div></div>`;
+  $('haberListe').innerHTML=avlarim.length?avlarim.map(a=>`<div class="haber" onclick="balikDetay('${a.balik}')">${balikIkon(70)}<div style="flex:1"><b>${a.balik}</b> · ${a.yer}<span class="kaynak">Sen</span>
+   <small style="display:block;color:var(--soluk);margin-top:3px">${a.adet||1} adet${a.boy?' · '+a.boy+' cm':''}${a.not?' · '+a.not:''}</small><small style="color:var(--soluk);font-size:11px">${zmn(gunOnce(a.t))}</small></div></div>`).join('')
+   :'<div style="text-align:center;padding:20px;color:var(--soluk)">Henüz kaydın yok.<br>İlk avını ekle!</div>';
+  return;
+ }
+ const dk=haberZaman?Math.round((Date.now()-new Date(haberZaman))/60000):null;
+ $('haberUst').innerHTML=`<div class="bilgi">${ik('haber')}<div>Türkçe haber sitelerinden otomatik toplanan son 14 günün balık haberleri. Habere dokun → kaynağı aç.<br><small>${dk!=null?(dk<60?dk+' dk':Math.round(dk/60)+' saat')+' önce güncellendi':'yükleniyor…'}</small></div></div>
+  <div class="harita-ust">${[['hepsi','Hepsi'],['av','🎣 Av'],['piyasa','💰 Piyasa'],['yakin','📍 Yakınımda']].map(([k,a])=>`<button class="cip ${haberFiltre==k?'aktif':''}" onclick="haberFiltre='${k}';haberCiz()">${a}</button>`).join('')}</div>`;
+ let l=HABERLER;
+ if(haberFiltre=='av'||haberFiltre=='piyasa')l=l.filter(h=>h.tur==haberFiltre);
+ if(haberFiltre=='yakin'){const y=benKonum||[yer()[2],yer()[3]];l=l.map(h=>({...h,_d:km(y[0],y[1],h.lat,h.lon)})).filter(h=>h._d<=150).sort((a,b)=>a._d-b._d)}
+ $('haberListe').innerHTML=l.length?l.slice(0,60).map(haberSatir).join(''):'<div style="text-align:center;padding:20px;color:var(--soluk)">Bu filtrede haber yok.</div>';
 }
 function avAc(){$('avYer').value=yer()[0]=='Konumum'?YERLER[0][0]:yer()[0];ac('p-av')}
 function avKaydet(){avlarim.unshift({balik:$('avBalik').value,yer:$('avYer').value,adet:$('avAdet').value,boy:$('avBoy').value,not:$('avNot').value,t:Date.now()});
@@ -553,17 +595,88 @@ function ornekBildirim(){if(!veri)return;const g=Math.min(1,veri.daily.sunrise.l
  toast(`<b>ZokaPusula · Yarın</b><br>${yer()[0]}: puan ${r.ort}, ${p2(r.pencere.b)}:00–${p2(r.pencere.s%24)}:00 arası. ${b?b.b[0]+' %'+b.oran:''}`)}
 
 
+
+// ================= SAHA TESTİ: tahmin vs gerçek =================
+let testler=JSON.parse(localStorage.zp_test||'[]');
+const testKaydet=()=>localStorage.zp_test=JSON.stringify(testler);
+const aktifTest=()=>testler.find(t=>!t.bitti);
+function testKart(){
+ const t=aktifTest();
+ if(t){const dk=Math.round((Date.now()-t.basla)/60000);
+  return `<div class="kart" style="border-color:#3FD08A66;background:linear-gradient(135deg,#123d2e,#0D2737)"><div class="baslik"><h3 style="color:var(--yesil)">🎣 Avdasın · ${dk<60?dk+' dk':Math.floor(dk/60)+' sa '+dk%60+' dk'}</h3></div>
+  <small style="color:#c9d7df;display:block;margin-bottom:10px">${t.yer} · çıkışta puan <b>${t.puan}</b> · tahmin: ${t.tahmin.slice(0,3).map(x=>x.ad+' %'+x.oran).join(', ')}</small>
+  <div style="display:flex;gap:8px"><button class="btn" onclick="testBitir()">Avı bitir & sonucu gir</button><button class="btn ikinci" style="width:auto;padding:14px" onclick="testIptal()">İptal</button></div></div>`}
+ return `<button class="btn" style="margin-bottom:12px;background:var(--yesil)" onclick="testBasla()">🎣 Balığa çıkıyorum — tahmini kaydet</button>`;
+}
+function testBasla(){
+ if(!veri)return toast('Önce hava verisi yüklensin');
+ const kaydetT=(la,lo,dogru)=>{
+  const y=yer(), i=new Date().getHours(), r=gunHesap(veri,0), h=veri.hourly, sst=sstAl(veri,i);
+  const bl=baliklar(y[1],new Date().getMonth()+1,sst,r.ort,ayar.sekil,r.pencere,[la,lo]);
+  testler.unshift({id:Date.now(),basla:Date.now(),yer:y[0],bolge:y[1],lat:la,lon:lo,gps:dogru,sekil:ayar.sekil,
+   puan:r.ort,saatPuan:r.s.find(x=>x.sa==i)?.p,pencere:`${p2(r.pencere.b)}:00–${p2(r.pencere.s%24)}:00`,
+   hava:{sicak:Math.round(h.temperature_2m[i]),ruzgar:Math.round(h.wind_speed_10m[i]),yagis:h.precipitation[i],su:sst!=null?Math.round(sst):null,dalga:h.wave?.[i]??null,basinc:Math.round(h.surface_pressure[i])},
+   tahmin:bl.slice(0,6).map(x=>({ad:x.b[0],oran:x.oran,yem:(TAKIM[x.b[0]]||[])[5]?.[0]||x.b[6]}))});
+  testKaydet(); bugunCiz(); toast(`<b>Tahmin kaydedildi</b><br>Puan ${testler[0].puan}. Önerilen: ${testler[0].tahmin.slice(0,2).map(x=>x.ad+' ('+x.yem+')').join(', ')}. Rastgele!`);
+ };
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>kaydetT(p.coords.latitude,p.coords.longitude,true),()=>kaydetT(yer()[2],yer()[3],false),{enableHighAccuracy:true,timeout:8000});
+ else kaydetT(yer()[2],yer()[3],false);
+}
+function testIptal(){if(confirm('Bu av kaydı silinsin mi?')){testler=testler.filter(t=>t.bitti);testKaydet();bugunCiz()}}
+function testBitir(){
+ const t=aktifTest(); const secenek=[...new Set([...t.tahmin.map(x=>x.ad),...BALIKLAR.map(b=>b[0])])];
+ $('testIc').innerHTML=`<h2>Av sonucu</h2><small style="color:var(--soluk)">${t.yer} · ${new Date(t.basla).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})} – şimdi</small>
+ <div class="kart" style="margin-top:12px"><div class="baslik"><h3>Ne tuttun? (adet gir)</h3></div>
+ ${secenek.slice(0,10).map(a=>{const th=t.tahmin.find(x=>x.ad==a);return `<div class="satir"><div>${a}${th?` <small style="display:inline;color:var(--yesil)">tahmin %${th.oran}</small>`:''}</div><input type="number" min="0" value="0" data-balik="${a}" style="width:70px;margin:0;text-align:center"></div>`}).join('')}
+ <label>Başka balık</label><select id="tDiger"><option value="">—</option>${secenek.slice(10).map(a=>`<option>${a}</option>`).join('')}</select><input id="tDigerAdet" type="number" min="0" placeholder="adet"></div>
+ <label>Kullandığın yem</label><input id="tYem" placeholder="ör. karides, çapari, rapala" value="${t.tahmin[0]?.yem||''}">
+ <label>Vuruş oldu mu?</label><select id="tVurus"><option value="cok">Çok vuruş</option><option value="az" selected>Birkaç vuruş</option><option value="yok">Hiç vuruş yok</option></select>
+ <label>Not</label><textarea id="tNot" rows="2" placeholder="En çok hangi saatte vurdu, akıntı, su rengi…"></textarea>
+ <button class="btn" onclick="testSonuc()">Kaydet</button>`;
+ ac('p-test');
+}
+function testSonuc(){
+ const t=aktifTest(), av={};
+ document.querySelectorAll('#testIc input[data-balik]').forEach(i=>{if(+i.value>0)av[i.dataset.balik]=+i.value});
+ if($('tDiger').value&&+$('tDigerAdet').value>0)av[$('tDiger').value]=+$('tDigerAdet').value;
+ Object.assign(t,{bitti:Date.now(),av,yem:$('tYem').value,vurus:$('tVurus').value,not:$('tNot').value});
+ const tutulan=Object.keys(av), ilk3=t.tahmin.slice(0,3).map(x=>x.ad);
+ t.sonuc= !tutulan.length? (t.puan<50?'dogru-kotu':'yanlis-iyi') : tutulan.some(a=>ilk3.includes(a))?'dogru':(tutulan.some(a=>t.tahmin.some(x=>x.ad==a))?'kismen':'yanlis');
+ // av günlüğüne de ekle
+ tutulan.forEach(a=>avlarim.unshift({balik:a,yer:t.yer,adet:av[a],boy:'',not:'Saha testi · '+(t.yem||''),t:Date.now()}));
+ testKaydet(); kaydet(); kapat('p-test'); bugunCiz();
+ const m={dogru:'✅ Tahmin tuttu!','kismen':'🟡 Kısmen tuttu','yanlis':'❌ Başka balık çıktı','dogru-kotu':'✅ Puan düşüktü, gerçekten çıkmadı','yanlis-iyi':'❌ Puan iyiydi ama çıkmadı'}[t.sonuc];
+ toast(`<b>${m}</b><br>Sonuçları Avlar → Av günlüğüm'de görebilir, paylaşabilirsin.`);
+}
+function testOzet(){
+ const b=testler.filter(t=>t.bitti); if(!b.length)return `<div class="bilgi">🎣 Bugün sekmesinden <b>"Balığa çıkıyorum"</b>a bas; uygulama o anki tahmini kaydeder. Dönünce sonucu gir, tahmin tuttu mu görürüz.</div>`;
+ const iyi=b.filter(t=>t.sonuc.startsWith('dogru')).length, ks=b.filter(t=>t.sonuc=='kismen').length;
+ return `<div class="kart"><div class="baslik"><h3>Tahmin doğruluğu</h3><a onclick="testPaylas()">Paylaş</a></div>
+  <div class="istat" style="margin:0 0 8px"><div class="kutu"><span>Çıkış</span><b>${b.length}</b></div><div class="kutu"><span>Tuttu</span><b style="color:var(--yesil)">${iyi}</b></div><div class="kutu"><span>Başarı</span><b>%${Math.round((iyi+ks*0.5)/b.length*100)}</b></div></div>
+  ${b.slice(0,8).map(t=>`<div class="satir"><div>${new Date(t.basla).toLocaleDateString('tr',{day:'numeric',month:'short'})} · ${t.yer} · puan ${t.puan}<small>Tahmin: ${t.tahmin.slice(0,3).map(x=>x.ad).join(', ')} → Tutulan: ${Object.entries(t.av).map(([a,n])=>n+' '+a).join(', ')||'yok'}</small></div>
+   <span>${{dogru:'✅','dogru-kotu':'✅',kismen:'🟡',yanlis:'❌','yanlis-iyi':'❌'}[t.sonuc]}</span></div>`).join('')}</div>`;
+}
+function testPaylas(){
+ const b=testler.filter(t=>t.bitti);
+ const metin='ZokaPusula saha testi\n'+b.map(t=>`${new Date(t.basla).toLocaleString('tr',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} ${t.yer}${t.gps?` (${t.lat.toFixed(3)},${t.lon.toFixed(3)})`:''} ${t.sekil}
+ Puan ${t.puan} | rüzgâr ${t.hava.ruzgar} km/s, su ${t.hava.su??'-'}°, basınç ${t.hava.basinc}
+ Tahmin: ${t.tahmin.map(x=>x.ad+' %'+x.oran).join(', ')}
+ Tutulan: ${Object.entries(t.av).map(([a,n])=>n+' '+a).join(', ')||'yok'} | yem: ${t.yem||'-'} | vuruş: ${t.vurus} | ${t.sonuc}${t.not?'\n Not: '+t.not:''}`).join('\n\n');
+ if(navigator.share)navigator.share({text:metin}).catch(()=>{});
+ else navigator.clipboard.writeText(metin).then(()=>toast('Sonuçlar kopyalandı'));
+}
+
 // ================= OTOMATİK GÜNCELLEME =================
 let sonGuncelleme=0;
 const YARIM_SAAT=30*60*1000;
 function guncelYaz(){if(!sonGuncelleme)return;const dk=Math.floor((Date.now()-sonGuncelleme)/60000);
  $('guncel').innerHTML=`<span style="width:7px;height:7px;border-radius:50%;background:${navigator.onLine?'var(--yesil)':'var(--kirmizi)'}"></span>${navigator.onLine?'Canlı':'Çevrimdışı'} · ${dk<1?'az önce':dk+' dk önce'} güncellendi · <a style="color:var(--mavi);cursor:pointer" onclick="tazele()">Yenile</a>`}
-function tazele(){yerPuan={};yukle();if(document.querySelector('#s-harita.aktif'))haritaAc()}
+function tazele(){haberYukle().then(()=>{if(document.querySelector('#s-haber.aktif'))haberCiz();if(haberKatman)haberIsaretle()});yerPuan={};yukle();if(document.querySelector('#s-harita.aktif'))haritaAc()}
 setInterval(()=>{if(Date.now()-sonGuncelleme>=YARIM_SAAT)tazele();else guncelYaz()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-sonGuncelleme>5*60000)tazele()});
 addEventListener('online',tazele);addEventListener('offline',guncelYaz);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 
-sekmeGoster(); yukle();
+sekmeGoster(); haberYukle().then(()=>{if(veri)bugunCiz()}); yukle();
 </script>
 </body></html>
