@@ -129,11 +129,10 @@ label{font-size:12px;color:var(--soluk)}
   <div class="kart"><div class="baslik"><h3>Avlanma şekli</h3></div>
    <div class="sekme" id="sekil" style="margin:0"><button onclick="sekilSec('kiyi')">Kıyıdan</button><button onclick="sekilSec('tekne')">Tekneden</button></div></div>
   <div class="kart"><div class="baslik"><h3>Bildirimler</h3></div>
-   <div class="satir"><div>Sabah özeti<small>Her gün 07:00 · günün puanı ve balıklar</small></div><label class="anahtar"><input type="checkbox" checked><i></i></label></div>
-   <div class="satir"><div>Harika gün uyarısı<small>Puan 75'i geçince haber ver</small></div><label class="anahtar"><input type="checkbox" checked><i></i></label></div>
-   <div class="satir"><div>Fırtına / dalga uyarısı<small>Rüzgâr 35 km/s, dalga 1,5 m üstü</small></div><label class="anahtar"><input type="checkbox" checked><i></i></label></div>
-   <div class="satir"><div>Yakınımda av haberi<small>50 km içinde yeni av</small></div><label class="anahtar"><input type="checkbox"><i></i></label></div>
-   <button class="btn ikinci" style="margin-top:10px" onclick="ornekBildirim()"><svg class="i"><use href="#i-zil"/></svg>Örnek bildirim</button></div>
+   <small style="color:var(--soluk);display:block;line-height:1.5;margin-bottom:10px">Telefona otomatik bildirim henüz yok. Şimdilik uygulamayı açtığında fırtına/dalga uyarısı Bugün ekranının en üstünde çıkar.</small>
+   <button class="btn ikinci" onclick="ornekBildirim()"><svg class="i"><use href="#i-zil"/></svg>Yarının özetini göster</button></div>
+  <div class="kart"><div class="baslik"><h3>Düğüm ve takım anlatımları</h3></div>
+   <a href="takim-ornek.html" class="btn ikinci" style="text-decoration:none">▶ Palomar düğümü (animasyonlu)</a></div>
   <div class="kart"><div class="baslik"><h3>Birimler</h3></div>
    <div class="sekme" id="birim" style="margin:0"><button onclick="birimSec('kmh')">km/s</button><button onclick="birimSec('kn')">knot</button><button onclick="birimSec('bf')">bofor</button></div></div>
   <div class="kart"><div class="baslik"><h3>Puan nasıl hesaplanır?</h3></div>
@@ -325,7 +324,10 @@ function gunHesap(v,g){
  const h=v.hourly, gd=new Date(v.daily.sunrise[g]).getTime(), gb=new Date(v.daily.sunset[g]).getTime();
  const s=[];for(let i=g*24;i<g*24+24&&i<h.time.length;i++)s.push({i,sa:new Date(h.time[i]).getHours(),p:saatPuani(h,i,gd,gb)});
  const gun=s.filter(x=>x.sa>=5&&x.sa<=21), top=[...gun].sort((a,b)=>b.p-a.p).slice(0,4);
- const ort=Math.round(0.6*top.reduce((t,x)=>t+x.p,0)/top.length+0.4*gun.reduce((t,x)=>t+x.p,0)/gun.length);
+ let ham=0.6*top.reduce((t,x)=>t+x.p,0)/top.length+0.4*gun.reduce((t,x)=>t+x.p,0)/gun.length;
+ const yg=s.reduce((t,x)=>t+(h.precipitation[x.i]||0),0), yo=Math.max(0,...s.map(x=>h.precipitation_probability?.[x.i]||0));
+ ham-= yg>15?15: yg>5?9: yg>1&&yo>80?5:0;
+ const ort=Math.max(0,Math.min(100,Math.round((ham-48)*1.7+50)));
  // en iyi ardışık pencere
  let en={b:0,s:0,o:-1};for(let a=0;a<s.length;a++)for(let l=2;l<=4&&a+l<=s.length;l++){const o=s.slice(a,a+l).reduce((t,x)=>t+x.p,0)/l;if(o>en.o)en={b:s[a].sa,s:s[a+l-1].sa+1,o}}
  return {s,ort,gd,gb,pencere:en};
@@ -353,11 +355,13 @@ function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil,pen=null,konum=null){
  const yh=konum?yakinHaber(konum[0],konum[1]):[];
  return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>{let oran=balikOran(b,ay,sst,gp,sekil,pen);
   const h=yh.filter(x=>x.baliklar.includes(b[0]));
-  if(h.length){oran=Math.min(95,Math.max(oran,20)+(h.some(x=>x.tur=='av')?15:8)+Math.min(6,(h.length-1)*2))}
-  return {b,oran,haber:h.length};
+  const ag=h.filter(x=>x.tur!='piyasa');
+  if(ag.length){oran=Math.min(95,Math.max(oran,20)+(ag.some(x=>x.tur=='av')?15:6)+Math.min(6,(ag.length-1)*2))}
+  else if(h.length)oran=Math.min(95,oran+2);
+  return {b,oran,haber:ag.length};
  }).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
 }
-const zamanYazi={safak:'Şafakta',aksam:'Gün batımında',gece:'Gece',gun:'Gün boyu'};
+const zamanYazi={safak:'Şafakta · 05–09',aksam:'Gün batımında · 16–20',gece:'Gece · 20:00 sonrası',gun:'Gün boyu'};
 const km=(a,o,b,c)=>{const R=6371,d=x=>x*Math.PI/180,x=Math.sin(d(b-a)/2)**2+Math.cos(d(a))*Math.cos(d(b))*Math.sin(d(c-o)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const balikIkon=(o)=>`<div class="b-ik" style="color:${renkHex(o*1.1)}">${'<svg viewBox="0 0 64 64"><use href="#i-balik"/></svg>'}</div>`;
 
@@ -370,7 +374,17 @@ async function getir(la,lo,gun){
   fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&hourly=wave_height,sea_surface_temperature`).then(r=>r.json()).catch(()=>null)]);
  const A=[].concat(a), M=m?[].concat(m):[];
  A.forEach((v,k)=>{v.hourly.wave=M[k]?.hourly?.wave_height||null;v.hourly.sst=M[k]?.hourly?.sea_surface_temperature||null});
+ // körfez/iç sularda deniz verisi yoksa en yakın açık deniz noktasını kullan
+ const las=String(la).split(','),los=String(lo).split(',');
+ await Promise.all(A.map(async(v,k)=>{if(v.hourly.sst&&v.hourly.sst.some(x=>x!=null))return;
+  const y=await marineYedek(+las[k],+los[k],gun); if(y){v.hourly.sst=y.sea_surface_temperature;if(!v.hourly.wave||!v.hourly.wave.some(x=>x!=null))v.hourly.wave=y.wave_height}}));
  return Array.isArray(a)?A:A[0];
+}
+async function marineYedek(la,lo,gun){
+ const d=[];for(const r of [0.15,0.3,0.5])for(let a=0;a<8;a++)d.push([la+r*Math.cos(a*Math.PI/4),lo+r*Math.sin(a*Math.PI/4)/Math.cos(la*Math.PI/180)]);
+ const q=`latitude=${d.map(x=>x[0].toFixed(3)).join(',')}&longitude=${d.map(x=>x[1].toFixed(3)).join(',')}&timezone=Europe%2FIstanbul&forecast_days=${gun}`;
+ try{const m=[].concat(await fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&hourly=wave_height,sea_surface_temperature`).then(r=>r.json()));
+  return m.map(x=>x.hourly).find(h=>h&&h.sea_surface_temperature&&h.sea_surface_temperature.some(x=>x!=null))||null}catch(e){return null}
 }
 function sstAl(v,i){const s=v.hourly.sst;if(!s)return null;for(let k=i;k>=0;k--)if(s[k]!=null)return s[k];return s.find(x=>x!=null)??null}
 
@@ -449,7 +463,7 @@ function balikDetay(ad){
   <div class="kutu"><span>Takım</span><b style="font-size:14px">${b[5]}</b></div><div class="kutu"><span>Yem</span><b style="font-size:14px">${b[6]}</b></div>
   <div class="kutu"><span>En iyi zaman</span><b style="font-size:14px">${zamanYazi[b[9]]}</b></div><div class="kutu"><span>Su sıcaklığı</span><b style="font-size:14px">${b[7]}–${b[8]} °C</b></div>
   <div class="kutu"><span>Nereden</span><b style="font-size:14px">${{kiyi:'Kıyıdan',tekne:'Tekneden',ikisi:'Kıyı ve tekne'}[b[4]]}</b></div><div class="kutu"><span>Senin avın</span><b style="font-size:14px">${avim.reduce((t,a)=>t+(+a.adet||1),0)} adet</b></div></div>
- ${takimHtml(ad)}<p style="font-size:12px;color:var(--soluk);margin-top:12px">Asgari boy ve av yasağı dönemleri için güncel Ticari/Amatör Su Ürünleri tebliğini kontrol et.</p>`;
+ ${takimHtml(ad)}<a href="takim-ornek.html" class="btn ikinci" style="text-decoration:none;margin-bottom:8px">▶ İğne bağlama: Palomar düğümü</a><p style="font-size:12px;color:var(--soluk);margin-top:12px">Asgari boy ve av yasağı dönemleri için güncel Ticari/Amatör Su Ürünleri tebliğini kontrol et.</p>`;
  ac('p-detay');
 }
 
@@ -515,7 +529,7 @@ function filtre(b){balikFiltre=b||null;$('f-tumu').classList.toggle('aktif',!b);
 function yerDetay(k){
  const y=YERLER[k],d=yerPuan[k];
  $('detayIc').innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="skor" style="background:${renkHex(d.p)};width:56px;height:56px;font-size:22px">${d.p}</div>
-  <div><h2>${y[0]}</h2><small style="color:var(--soluk)">${y[1]} · ${durumYazi(d.p)}${benKonum?' · '+Math.round(km(benKonum[0],benKonum[1],y[2],y[3]))+' km':''}</small></div></div>
+  <div style="flex:1"><h2>${y[0]}</h2><small style="color:var(--soluk)">${y[1]} · ${durumYazi(d.p)}${benKonum?' · '+Math.round(km(benKonum[0],benKonum[1],y[2],y[3]))+' km':''}</small></div><button class="ikon-btn" style="font-size:20px" onclick="favDegis(${k});yerDetay(${k})">${(ayar.fav||[]).includes(k)?'★':'☆'}</button></div>
  <div class="izgara" style="margin-bottom:12px"><div class="kutu"><span>En iyi saat</span><b>${p2(d.pen.b)}:00</b></div>
   <div class="kutu"><span>Su</span><b>${d.sst!=null?Math.round(d.sst)+'°':'–'}</b></div><div class="kutu"><span>Rüzgâr</span><b>${ruzgar(d.rz)[0]} <small>${ruzgar(d.rz)[1]}</small></b></div></div>
  <div class="kart"><div class="baslik"><h3>Bugün balık oranları</h3><small style="color:var(--soluk);font-size:11px">Dokun → takım & yem</small></div>
@@ -530,8 +544,10 @@ function yerAyarla(k){ayar.yer=k;delete ayar.ozel;kaydet();seciliGun=0;kapat('p-
 
 // ================= KONUM =================
 function yerSec(){$('yerAra').value='';yerListe();ac('p-yer')}
+function favDegis(k){ayar.fav=ayar.fav||[];ayar.fav=ayar.fav.includes(k)?ayar.fav.filter(x=>x!=k):[...ayar.fav,k];kaydet();toast(ayar.fav.includes(k)?'★ Favorilere eklendi':'Favoriden çıkarıldı')}
 function yerListe(){const q=$('yerAra').value.toLocaleLowerCase('tr');
- $('yerListe').innerHTML=['Marmara','Karadeniz','Ege','Akdeniz'].map(bl=>{const l=YERLER.map((y,k)=>[y,k]).filter(([y])=>y[1]==bl&&y[0].toLocaleLowerCase('tr').includes(q));
+ const fv=(ayar.fav||[]).filter(k=>YERLER[k][0].toLocaleLowerCase('tr').includes(q));
+ $('yerListe').innerHTML=(fv.length?`<div style="font-size:12px;color:var(--altin);margin:14px 0 4px;letter-spacing:.8px">★ FAVORİLERİM</div>`+fv.map(k=>`<div class="yer" onclick="yerAyarla(${k})" style="padding:9px 0">${ik('pin')}<b style="font-weight:500">${YERLER[k][0]}</b></div>`).join(''):'')+['Marmara','Karadeniz','Ege','Akdeniz'].map(bl=>{const l=YERLER.map((y,k)=>[y,k]).filter(([y])=>y[1]==bl&&y[0].toLocaleLowerCase('tr').includes(q));
   return l.length?`<div style="font-size:12px;color:var(--soluk);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.8px">${bl}</div>`+l.map(([y,k])=>`<div class="yer" onclick="yerAyarla(${k})" style="padding:9px 0">${ik('pin')}<b style="font-weight:500">${y[0]}</b></div>`).join(''):''}).join('')}
 function konumum(){
  if(!navigator.geolocation)return toast('Cihaz konumu desteklemiyor');
