@@ -1,6 +1,34 @@
 {
- "guncellendi": "2026-12-05T13:27:48.399886+00:00",
+ "guncellendi": "2026-12-05T16:03:57.034589+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "Hamsi"
+   ],
+   "yer": "Samsun",
+   "bolge": "Karadeniz",
+   "lat": 41.3,
+   "lon": 36.33,
+   "baslik": "Samsun'da Balıkçılardan Hamsi Uyarısı: Bu Sezon Ucuz Olmayacak",
+   "kaynak": "Kızılırmak Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVjJrVFhXUzZjY0ZlU3BJMTVMNGNpdGM4N2F1alBwcHg4V3ZuaHpmdWZObldYS0szakx4VHJiWXZTd1hXVFdUcmR6S1NveGdwaXJsV19NaEo1WjRubTR6OXpFeEcyOGNCbDluYW16MFI0OTFZd1pTclRWWVY4bWZxdXZteUNIRnlZQ2hldW9LTFZobU1pMGpWV3FiNDJ4NU0tSHk4?oc=5",
+   "tarih": "2026-12-05T15:54:00+00:00",
+   "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Bandırma Körfezi'nde palamut bolluğu: Tane 150 liraya düştü",
+   "kaynak": "Haber Gündemim",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ2g5UWxnSUNNSDM2TlJXRktsZkNDOGZ1QS1lQlNjTk0tM0M3amg5UlZsR0dveGNOUUVVVEg5b2ZWaUNBaDhNRF9SMlllbkJvYXhDa1k5VFI3akNyMkpfQVEyc2I3MlZPN1pQbHFEaXQ3MEo3R3lONF9heGNfLVd4WC1KZEVSeVZTRE1QMm1jZXZOdDVzZWI5VGFkZw?oc=5",
+   "tarih": "2026-12-05T14:40:28+00:00",
+   "tur": "piyasa"
+  },
   {
    "baliklar": [
     "Palamut"
@@ -13,20 +41,6 @@
    "kaynak": "Haber Ekspres",
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOd09oM3M2cl9aVHZYQWtMOHlxb1R6VklDVzNpV1g5TmJaak1UaFRqOExKVThFckJuTm85Q2ZXN1ptbTktc1oyaTBwLTE2T0k4eDZzY2FGRmFmNFUtOG9FTUNNS3p2eWpRd01hNVJDSEdNMjEzRk9jOUxpUUlIRWh4YUJYUFByN3NtN0VvVDlOQUNyampH?oc=5",
    "tarih": "2026-12-05T11:49:00+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Bandırma",
-   "bolge": "Marmara",
-   "lat": 40.35,
-   "lon": 27.97,
-   "baslik": "Poyraz dindi, palamut bolluğu başladı! Bandırma’da tanesi 150 TL",
-   "kaynak": "Yeni Asır",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWXh6azZ0cllCWHZIU3ZrREcxMDZNc1hJU1ZuYXRjMVZDY1QwYkxIRHdMdDNEUTViZV83MXBQeWg1cFl0VldYLUcxbXpaX1RuSFpEUEVLLWd5ejV4alR4ZzNrRlg1TlgybDRlLWlESkF4aTN0eExBWHh1ajFMU0RhNHEyZzZYT2YyYk9tcm9neXpSTHhEcDAzR3QtQURrTlk2aVVKS1ZsOHhxbHBiQ1ZIcVBSVWc?oc=5",
-   "tarih": "2026-12-05T11:25:35+00:00",
    "tur": "piyasa"
   },
   {
@@ -231,20 +245,6 @@
   },
   {
    "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Bursa kıyıları",
-   "bolge": "Marmara",
-   "lat": 40.4,
-   "lon": 28.9,
-   "baslik": "Aralık ayında palamut sürprizi! Tezgahlarda fiyatı dikkat çekti",
-   "kaynak": "Bursada Bugün",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUEItVFZiU0loQ3RtQXBrcTNuWjNCYmloWWNCbTFyWkxfb0lnSDhGY3B2ME1DQXB4ejg4MnIxNE9pTmpaSU56MDdobXJNRHMwdUVncE1LYUI3MTNtaDM3R0gwS2d6Qnl1UVYtUUhiNUZ6SGFTY3RHOGtWVDlMUk1jWXl2QXFoSW40dXI5WGkxRDVaOEVBTmlyQmZla3VjVjdTSVpaeFNiLWNuYzBMVzJXUlN30gGyAUFVX3lxTE9QQi1UVmJTSWhDdG1BcGtxM25aM0JiaWhZY0JtMXJaTF9vSWdIOEZjcHYwTUNBcHh6ODgycjE0T2lOalpJTnowN2htck1EczB1RWdwTUthQjcxM21oMzdHSDBLZ3pCeXVRVi1RSGI1RnpIYVNjdEc4a1ZUOUxSTWNZeXZBcWhJbjR1cjlYaTFENVo4RUFOaXJCZmVrdWNWN1NJWlp4U2ItY25jMExXMldSU3c?oc=5",
-   "tarih": "2026-12-02T09:06:29+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
     "Palamut",
     "Hamsi"
    ],
@@ -347,6 +347,20 @@
    "baliklar": [
     "Palamut"
    ],
+   "yer": "Trabzon",
+   "bolge": "Karadeniz",
+   "lat": 41.0,
+   "lon": 39.72,
+   "baslik": "Trabzon’da Palamut Sezonu Sona Eriyor, Fiyatlar Yükseliyor",
+   "kaynak": "RayHaber",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQT3lSM3ROTHlaTmctbUNRS0YxYlBLZnpJUXBQTklOSkVtNTROdTF0TllESndFcVp0TVlkcXFtazFDQlZSallYOXFBLW5fZnMxS3huQXl0OHpVLUF3T0d4dWlLQlQwbUVPN0JvM1g2ZUgyU2pWZmFVSXg1dlB1RlJPUWJqS2F4LUNrcEJCQ2JDWQ?oc=5",
+   "tarih": "2026-11-29T10:40:37+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
    "yer": "Kastamonu kıyıları",
    "bolge": "Karadeniz",
    "lat": 41.98,
@@ -370,21 +384,6 @@
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYWxsR2RPUXdtQTg4cGYwVGdTYlFtdlZpbW9haXVRczRVNEV5dVk0YVhBTE16bUxXZnhnbllpa3ZqQXNFNG1Edzdua2pIamthbkw0NzAwbk9tbEZ5SmltcWtMM3lUTDdhZWxpd3N3VjFYd2k3clBTOGJMVWpVa1g0MVBhdw?oc=5",
    "tarih": "2026-11-28T06:41:00+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut",
-    "Hamsi"
-   ],
-   "yer": "İzmit Körfezi",
-   "bolge": "Marmara",
-   "lat": 40.76,
-   "lon": 29.85,
-   "baslik": "Palamut Bolluğu Hamsiyi Vurdu: Fiyatlar Cep Yakıyor",
-   "kaynak": "Bugün Kocaeli Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaVFObFlWclB5ckZqR2MzVThxRHlndVo4YW1CUUNIUGxLXzM1YXpQZ2hWSlFPVEg1UDNOdmVzS09lc0NYa0lobm5aZ0Y1UWQ1cUs5dVRfaF9lSmZEaUlfckpMelhWZUlScUMxMUs4d1pXd05leGlaMjZjNllpQUQ1ODV0MGRLMG5rZ3c?oc=5",
-   "tarih": "2026-11-27T20:37:00+00:00",
-   "tur": "piyasa"
   },
   {
    "baliklar": [
@@ -540,20 +539,6 @@
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdnMyNk9FMVVYeHRQLWxBcEV4LU9oNkpXbUJIODF3RDZKMUdwY0VQX2VUaWNKSHVnSE9EMW1nZGU5SWdwX2tzUVd3aHdFbm16bXNVQUlydnVUbXh5RENWeGVLS3lrOXZzYk1YMGV0U1o5NDdqbWpxdGFsQzVrNDEyaGM1RU5PZ2g0UTgw?oc=5",
    "tarih": "2026-11-21T20:33:00+00:00",
    "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Samsun",
-   "bolge": "Karadeniz",
-   "lat": 41.3,
-   "lon": 36.33,
-   "baslik": "‘Samsun'da sezon başından itibaren 120 tonun üzerinde palamut avlandı’",
-   "kaynak": "samsunhaberajansi.com",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYnF0eldWYndfMklxdmoxNXdUUEpZd1Qwa0R3Y1ltTHJRRDIzR0hLZmxZemk1a2UzSy0zZWtib1k4UnVnRjZ6UjRWU29VTnpMNldkY2RZREowYWdOcnRsLVRMR1VTSlNHUUd4Z1BDSDA2UExlV2ZxZjFheWdiNlgxa2w5WkZIZm9McjI1eURqNXdCTGowLTZkNmU0UFBrZW5TRDg2M3E2Y0s3X25lc2Y0bGRneVBmUFFUUUE?oc=5",
-   "tarih": "2026-11-21T16:02:41+00:00",
-   "tur": "haber"
   }
  ]
 }
