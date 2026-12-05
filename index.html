@@ -137,8 +137,10 @@ label{font-size:12px;color:var(--soluk)}
    <div class="sekme" id="birim" style="margin:0"><button onclick="birimSec('kmh')">km/s</button><button onclick="birimSec('kn')">knot</button><button onclick="birimSec('bf')">bofor</button></div></div>
   <div class="kart"><div class="baslik"><h3>Puan nasıl hesaplanır?</h3></div>
    <small style="color:var(--soluk);line-height:1.65;display:block">Her saat için 0–100 puan: basınç eğilimi (düşen basınç ↑), rüzgâr, yağış, bulutluluk, dalga (tekne), gün doğumu/batımına yakınlık ve ay evresi. Balık oranı; mevsim, su sıcaklığı, balığın sevdiği saat ve günün puanından hesaplanır. Hava verisi: Open-Meteo.</small></div>
+  <div class="kart"><div class="satir"><div>Yedek al<small>Av günlüğü, testler ve ayarlar dosyaya</small></div><button class="ikon-btn" onclick="yedekAl()">İndir</button></div>
+   <div class="satir" style="margin-top:10px"><div>Yedekten yükle<small>Telefon değişince veya uygulamayı silince</small></div><button class="ikon-btn" onclick="$('yedekDosya').click()">Yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" style="display:none" onchange="yedekYukle(this)"></div></div>
   <div class="kart"><div class="satir"><div>Verileri sıfırla<small>Av günlüğü ve ayarlar silinir</small></div><button class="ikon-btn" onclick="if(confirm('Tüm kayıtlar silinsin mi?')){localStorage.clear();location.reload()}">Sıfırla</button></div></div>
-  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.2 · web önizleme</p>
+  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.3</p>
  </section>
 </div>
 
@@ -213,7 +215,7 @@ const BALIKLAR=[
  ["İstavrit",["Marmara","Karadeniz","Ege"],[10,11,12,1],[9,2,3],"ikisi","Çapari, hafif kamış","Tüy/sim çapari","9","20","gun","Limanlar ve iskeleler, en kolay av."],
  ["Hamsi",["Karadeniz"],[12,1],[11,2],"tekne","İnce çapari","Sim çapari","7","15","safak","Soğuk sularda sürüler kıyıya yaklaşır."],
  ["Mezgit",["Marmara","Karadeniz"],[12,1,2],[11,3],"tekne","Dip takımı, 20–40 m","Karides, midye","7","14","gun","Çamurlu diplerde, kışın en verimli."],
- ["Kalkan",["Karadeniz"],[4,5],[3,6],"tekne","Ağır dip takımı","Canlı yem","8","14","gun","Kumlu derin diplerde."],
+ ["Kalkan",["Karadeniz"],[1,2,3],[11,12],"tekne","Ağır dip takımı","Canlı yem","8","14","gun","Kumlu derin diplerde. 15 Nisan–15 Haziran av yasağı var."],
  ["Levrek",["Marmara","Ege","Akdeniz","Karadeniz"],[11,12,1,2],[10,3],"kiyi","Spin, maket balık","Canlı karides, silikon","10","20","safak","Dalgalı, bulanık suyu sever; köpüklü kıyılar."],
  ["Çipura",["Ege","Akdeniz","Marmara"],[9,10,11],[8,12,4],"kiyi","Dip takımı, ağır kurşun","Yengeç, karides, midye","14","26","gun","Kumlu-çakıllı dipler, sakin sular."],
  ["Sarıgöz",["Ege","Akdeniz","Marmara"],[12,1,2],[11,3],"kiyi","Şamandıra, ince misina","Boru kurdu, karides","11","20","gece","Kayalık kıyılarda gece verimli."],
@@ -329,7 +331,8 @@ function gunHesap(v,g){
  ham-= yg>15?15: yg>5?9: yg>1&&yo>80?5:0;
  const ort=Math.max(0,Math.min(100,Math.round((ham-48)*1.7+50)));
  // en iyi ardışık pencere
- let en={b:0,s:0,o:-1};for(let a=0;a<s.length;a++)for(let l=2;l<=4&&a+l<=s.length;l++){const o=s.slice(a,a+l).reduce((t,x)=>t+x.p,0)/l;if(o>en.o)en={b:s[a].sa,s:s[a+l-1].sa+1,o}}
+ const bas=g==0?new Date().getHours():-1,ara=(min)=>{let e={b:0,s:0,o:-1};for(let a=0;a<s.length;a++){if(s[a].sa<min)continue;for(let l=2;l<=4&&a+l<=s.length;l++){const o=s.slice(a,a+l).reduce((t,x)=>t+x.p,0)/l;if(o>e.o)e={b:s[a].sa,s:s[a+l-1].sa+1,o}}}return e};
+ let en=ara(bas);if(en.o<0){en=ara(-1);en.gecti=true}
  return {s,ort,gd,gb,pencere:en};
 }
 // balık olasılığı %
@@ -433,7 +436,7 @@ function bugunCiz(){
    <circle cx="59" cy="59" r="50" stroke="${renkHex(r.ort)}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C*r.ort/100} ${C}"/></svg>
    <div class="deger"><div><b>${r.ort}</b><br><span>/ 100</span></div></div></div>
   <div><div style="font-size:12px;color:var(--soluk)">${seciliGun==0?'Bugün':'Seçili gün'} balık şansı</div><div class="durum">${durumYazi(r.ort)}</div>
-   <div class="pencere">${ik('saat','style="width:15px;height:15px"')}${p2(r.pencere.b)}:00 – ${p2(r.pencere.s%24)}:00</div></div></div>
+   <div class="pencere">${ik('saat','style="width:15px;height:15px"')}${r.pencere.gecti?'Bugün bitti · yarına bak':p2(r.pencere.b)+':00 – '+p2(r.pencere.s%24)+':00'}</div></div></div>
   <div class="etkenler">${e.map(x=>`<span class="etken ${x[0]}">${x[1]}</span>`).join('')}</div></div>
 
  <div class="kart"><div class="baslik"><h3>Ne alırsın?</h3><a onclick="git('harita')">Haritada gör</a></div>
@@ -523,14 +526,14 @@ function listele(){
   (l.slice(0,12).map(x=>{const d=yerPuan[x.k];return `<div class="yer" onclick="yerDetay(${x.k})"><div class="skor" style="background:${renkHex(x.s)}">${x.s}</div>
   <div style="flex:1;min-width:0"><b>${x.y[0]}</b> <small style="color:var(--soluk)">${x.y[1]}</small>
   <div class="etiketler">${d.bl.slice(0,3).map(z=>`<span>${z.b[0]} <b>%${z.oran}</b></span>`).join('')}</div></div>
-  <div class="mesafe">${x.d!=null?Math.round(x.d)+' km':p2(d.pen.b)+':00'}</div></div>`}).join('')||'<small style="color:var(--soluk)">Sonuç yok</small>');
+  <div class="mesafe">${x.d!=null?Math.round(x.d)+' km':(d.pen.gecti?'–':p2(d.pen.b)+':00')}</div></div>`}).join('')||'<small style="color:var(--soluk)">Sonuç yok</small>');
 }
 function filtre(b){balikFiltre=b||null;$('f-tumu').classList.toggle('aktif',!b);if(!b)$('f-balik').value='';isaretle();listele()}
 function yerDetay(k){
  const y=YERLER[k],d=yerPuan[k];
  $('detayIc').innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="skor" style="background:${renkHex(d.p)};width:56px;height:56px;font-size:22px">${d.p}</div>
   <div style="flex:1"><h2>${y[0]}</h2><small style="color:var(--soluk)">${y[1]} · ${durumYazi(d.p)}${benKonum?' · '+Math.round(km(benKonum[0],benKonum[1],y[2],y[3]))+' km':''}</small></div><button class="ikon-btn" style="font-size:20px" onclick="favDegis(${k});yerDetay(${k})">${(ayar.fav||[]).includes(k)?'★':'☆'}</button></div>
- <div class="izgara" style="margin-bottom:12px"><div class="kutu"><span>En iyi saat</span><b>${p2(d.pen.b)}:00</b></div>
+ <div class="izgara" style="margin-bottom:12px"><div class="kutu"><span>En iyi saat</span><b>${d.pen.gecti?'–':p2(d.pen.b)+':00'}</b></div>
   <div class="kutu"><span>Su</span><b>${d.sst!=null?Math.round(d.sst)+'°':'–'}</b></div><div class="kutu"><span>Rüzgâr</span><b>${ruzgar(d.rz)[0]} <small>${ruzgar(d.rz)[1]}</small></b></div></div>
  <div class="kart"><div class="baslik"><h3>Bugün balık oranları</h3><small style="color:var(--soluk);font-size:11px">Dokun → takım & yem</small></div>
  ${d.bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}<div class="b-orta"><b>${x.b[0]}</b>${x.haber?`<span class="kaynak" style="background:#3FD08A22;color:var(--yesil)">📰 ${x.haber} haber</span>`:''}<small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}
@@ -572,8 +575,8 @@ const zmn=g=>g<=0?'Bugün':g==1?'Dün':g+' gün önce';
 const TUR={av:['Av','#3FD08A'],piyasa:['Piyasa','#F2B544'],haber:['Haber','#4FB3E8']};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function haberSatir(h){const t=TUR[h.tur]||TUR.haber;
- return `<div class="haber" onclick="window.open('${esc(h.link)}','_blank')" style="cursor:pointer">${balikIkon(h.tur=='av'?90:60)}<div style="flex:1;min-width:0">
-  <div><b>${h.baliklar.join(', ')}</b> · ${h.yer}<span class="kaynak" style="background:${t[1]}22;color:${t[1]}">${t[0]}</span></div>
+ return `<div class="haber" data-u="${/^https?:\/\//.test(h.link)?esc(h.link):''}" onclick="this.dataset.u&&window.open(this.dataset.u,'_blank')" style="cursor:pointer">${balikIkon(h.tur=='av'?90:60)}<div style="flex:1;min-width:0">
+  <div><b>${esc(h.baliklar.join(', '))}</b> · ${esc(h.yer)}<span class="kaynak" style="background:${t[1]}22;color:${t[1]}">${t[0]}</span></div>
   <small style="display:block;color:#c9d7df;margin-top:3px;line-height:1.35">${esc(h.baslik)}</small>
   <small style="color:var(--soluk);font-size:11px">${zmn(gunOnce(h.tarih))} · ${esc(h.kaynak)} ↗</small></div></div>`}
 let haberFiltre='hepsi';
@@ -581,8 +584,8 @@ function haberCiz(){
  if(haberMod){
   const top=avlarim.reduce((t,a)=>t+(+a.adet||1),0), tur=new Set(avlarim.map(a=>a.balik)).size, enb=Math.max(0,...avlarim.map(a=>+a.boy||0));
   $('haberUst').innerHTML=testOzet()+`<div class="istat"><div class="kutu"><span>Toplam</span><b>${top}</b></div><div class="kutu"><span>Tür</span><b>${tur}</b></div><div class="kutu"><span>En büyük</span><b>${enb?enb+' cm':'–'}</b></div></div>`;
-  $('haberListe').innerHTML=avlarim.length?avlarim.map(a=>`<div class="haber" onclick="balikDetay('${a.balik}')">${balikIkon(70)}<div style="flex:1"><b>${a.balik}</b> · ${a.yer}<span class="kaynak">Sen</span>
-   <small style="display:block;color:var(--soluk);margin-top:3px">${a.adet||1} adet${a.boy?' · '+a.boy+' cm':''}${a.not?' · '+a.not:''}</small><small style="color:var(--soluk);font-size:11px">${zmn(gunOnce(a.t))}</small></div></div>`).join('')
+  $('haberListe').innerHTML=avlarim.length?avlarim.map(a=>`<div class="haber" onclick="balikDetay(BALIKLAR.find(b=>b[0]==this.dataset.b)?.[0]||'')" data-b="${esc(a.balik)}">${balikIkon(70)}<div style="flex:1"><b>${esc(a.balik)}</b> · ${esc(a.yer)}<span class="kaynak">Sen</span>
+   <small style="display:block;color:var(--soluk);margin-top:3px">${esc(a.adet||1)} adet${a.boy?' · '+esc(a.boy)+' cm':''}${a.not?' · '+esc(a.not):''}</small><small style="color:var(--soluk);font-size:11px">${zmn(gunOnce(a.t))}</small></div></div>`).join('')
    :'<div style="text-align:center;padding:20px;color:var(--soluk)">Henüz kaydın yok.<br>İlk avını ekle!</div>';
   return;
  }
@@ -594,6 +597,14 @@ function haberCiz(){
  if(haberFiltre=='yakin'){const y=benKonum||[yer()[2],yer()[3]];l=l.map(h=>({...h,_d:km(y[0],y[1],h.lat,h.lon)})).filter(h=>h._d<=150).sort((a,b)=>a._d-b._d)}
  $('haberListe').innerHTML=l.length?l.slice(0,60).map(haberSatir).join(''):'<div style="text-align:center;padding:20px;color:var(--soluk)">Bu filtrede haber yok.</div>';
 }
+async function yedekAl(){const v={uygulama:'ZokaPusula',surum:1,tarih:new Date().toISOString(),zp_ayar:localStorage.zp_ayar||'{}',zp_av:localStorage.zp_av||'[]',zp_test:localStorage.zp_test||'[]'};
+ const ad='zokapusula-yedek-'+new Date().toISOString().slice(0,10)+'.json',f=new File([JSON.stringify(v)],ad,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ZokaPusula yedeği'});return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('<b>Yedek indirildi</b>')}
+function yedekYukle(inp){const f=inp.files[0];inp.value='';if(!f)return;f.text().then(t=>{const v=JSON.parse(t);
+  if(v.uygulama!='ZokaPusula')throw 0;const av=JSON.parse(v.zp_av),ts=JSON.parse(v.zp_test);JSON.parse(v.zp_ayar);if(!Array.isArray(av)||!Array.isArray(ts))throw 0;
+  if(!confirm(`Yedekte ${av.length} av kaydı var. Mevcut verilerin yerine yüklensin mi?`))return;
+  localStorage.zp_ayar=v.zp_ayar;localStorage.zp_av=v.zp_av;localStorage.zp_test=v.zp_test;location.reload()}).catch(()=>toast('<b>Yedek dosyası okunamadı</b>'))}
 function avAc(){$('avYer').value=yer()[0]=='Konumum'?YERLER[0][0]:yer()[0];ac('p-av')}
 function avKaydet(){avlarim.unshift({balik:$('avBalik').value,yer:$('avYer').value,adet:$('avAdet').value,boy:$('avBoy').value,not:$('avNot').value,t:Date.now()});
  kaydet();kapat('p-av');$('avNot').value='';$('avBoy').value='';haberCiz();toast('<b>Avın kaydedildi</b><br>Rastgele! 🎣')}
