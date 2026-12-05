@@ -159,7 +159,7 @@ label{font-size:12px;color:var(--soluk)}
   <div class="kart"><div class="satir"><div>Yedek al<small>Av günlüğü, testler ve ayarlar dosyaya</small></div><button class="ikon-btn" onclick="yedekAl()">İndir</button></div>
    <div class="satir" style="margin-top:10px"><div>Yedekten yükle<small>Telefon değişince veya uygulamayı silince</small></div><button class="ikon-btn" onclick="$('yedekDosya').click()">Yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" style="display:none" onchange="yedekYukle(this)"></div></div>
   <div class="kart"><div class="satir"><div>Verileri sıfırla<small>Av günlüğü ve ayarlar silinir</small></div><button class="ikon-btn" onclick="if(confirm('Tüm kayıtlar silinsin mi?')){localStorage.clear();location.reload()}">Sıfırla</button></div></div>
-  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.5</p>
+  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.6</p>
  </section>
 </div>
 
@@ -741,7 +741,11 @@ function tazele(){haberYukle().then(()=>{if(document.querySelector('#s-haber.akt
 setInterval(()=>{if(Date.now()-sonGuncelleme>=YARIM_SAAT)tazele();else guncelYaz()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-sonGuncelleme>5*60000)tazele()});
 addEventListener('online',tazele);addEventListener('offline',guncelYaz);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ const hadCtl=!!navigator.serviceWorker.controller;let yenilendi=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')r.update()})});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!yenilendi){yenilendi=true;location.reload()}});
+}
 
 sekmeGoster(); haberYukle().then(()=>{if(veri)bugunCiz()}); yukle();
 </script>
