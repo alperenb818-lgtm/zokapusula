@@ -19,6 +19,10 @@ html,body{background:#03101A;font-family:Inter,-apple-system,system-ui,Roboto,sa
 button{font-family:inherit;cursor:pointer}
 .ust{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px;position:relative;z-index:20}
 .durumcubugu{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:900}
+.arama{width:100%;box-sizing:border-box;background:var(--y1);border:1px solid var(--cizgi);color:var(--yazi);border-radius:14px;padding:13px 14px;font-size:16px;margin-bottom:12px;-webkit-appearance:none}
+.vizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:90px}
+.vizgara .vkart .vres{width:100%;height:auto;aspect-ratio:9/16}
+.vkart small{display:block;font-size:11px;color:var(--soluk);line-height:1.25;margin-top:2px}
 .vlist{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .vkart{flex:0 0 108px;scroll-snap-align:start;cursor:pointer}
 .vkart .vres{position:relative;width:108px;height:192px;border-radius:14px;overflow:hidden;background:#0D2737 center/cover no-repeat;border:1px solid var(--cizgi)}
@@ -136,6 +140,10 @@ label{font-size:12px;color:var(--soluk)}
   <button class="btn" onclick="avAc()"><svg class="i"><use href="#i-arti"/></svg>Avını kaydet</button>
  </section>
 
+ <section class="sayfa" id="s-dugum">
+  <input id="dugumAra" class="arama" type="search" placeholder="Ara: Palomar, misina ekleme, şamandıra…" oninput="dugumCiz()" autocomplete="off">
+  <div id="dugumListe" class="vizgara"></div>
+ </section>
  <section class="sayfa" id="s-ayar">
   <div class="kart"><div class="baslik"><h3>Avlanma şekli</h3></div>
    <div class="sekme" id="sekil" style="margin:0"><button onclick="sekilSec('kiyi')">Kıyıdan</button><button onclick="sekilSec('tekne')">Tekneden</button></div></div>
@@ -151,7 +159,7 @@ label{font-size:12px;color:var(--soluk)}
   <div class="kart"><div class="satir"><div>Yedek al<small>Av günlüğü, testler ve ayarlar dosyaya</small></div><button class="ikon-btn" onclick="yedekAl()">İndir</button></div>
    <div class="satir" style="margin-top:10px"><div>Yedekten yükle<small>Telefon değişince veya uygulamayı silince</small></div><button class="ikon-btn" onclick="$('yedekDosya').click()">Yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" style="display:none" onchange="yedekYukle(this)"></div></div>
   <div class="kart"><div class="satir"><div>Verileri sıfırla<small>Av günlüğü ve ayarlar silinir</small></div><button class="ikon-btn" onclick="if(confirm('Tüm kayıtlar silinsin mi?')){localStorage.clear();location.reload()}">Sıfırla</button></div></div>
-  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.4</p>
+  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.5</p>
  </section>
 </div>
 
@@ -159,6 +167,7 @@ label{font-size:12px;color:var(--soluk)}
  <button class="aktif" data-s="bugun"><svg class="i"><use href="#i-pusula"/></svg>Bugün</button>
  <button data-s="harita"><svg class="i"><use href="#i-harita"/></svg>Harita</button>
  <button data-s="haber"><svg class="i"><use href="#i-haber"/></svg>Avlar</button>
+ <button data-s="dugum"><svg class="i"><use href="#i-dugum"/></svg>Düğümler</button>
  <button data-s="ayar"><svg class="i"><use href="#i-ayar"/></svg>Ayarlar</button>
 </nav>
 
@@ -189,6 +198,7 @@ label{font-size:12px;color:var(--soluk)}
  <symbol id="i-harita" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
  <symbol id="i-haber" viewBox="0 0 24 24"><path d="M3 12c3-5 8-6 12-4l4-3v14l-4-3c-4 2-9 1-12-4z"/><circle cx="8" cy="11" r=".8"/></symbol>
  <symbol id="i-ayar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+ <symbol id="i-dugum" viewBox="0 0 24 24"><path d="M3 12h5c2 0 3-1.5 3-3.5S9.5 5 8 6.5 7 11 9.5 13.5 15 18 17 16.5 17.5 12 15 12h6"/></symbol>
  <symbol id="i-arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-zil" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
  <symbol id="i-ruzgar" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
@@ -306,8 +316,8 @@ document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>git(b.dataset.
 function git(s){
  document.querySelectorAll('.alt button').forEach(x=>x.classList.toggle('aktif',x.dataset.s==s));
  document.querySelectorAll('.sayfa').forEach(x=>x.classList.toggle('aktif',x.id=='s-'+s));
- $('baslik').textContent={bugun:'ZokaPusula',harita:'Balık Haritası',haber:'Av Haberleri',ayar:'Ayarlar'}[s];
- if(s=='harita')haritaAc(); if(s=='haber')haberCiz(); scrollTo(0,0);
+ $('baslik').textContent={bugun:'ZokaPusula',harita:'Balık Haritası',haber:'Av Haberleri',dugum:'Düğümler',ayar:'Ayarlar'}[s];
+ if(s=='dugum')dugumCiz(); if(s=='harita')haritaAc(); if(s=='haber')haberCiz(); scrollTo(0,0);
 }
 const ac=id=>$(id).classList.add('acik'), kapat=id=>$(id).classList.remove('acik');
 let tz;function toast(t){$('toastYazi').innerHTML=t;$('toast').classList.add('goster');clearTimeout(tz);tz=setTimeout(()=>$('toast').classList.remove('goster'),4000)}
@@ -464,11 +474,24 @@ function bugunCiz(){
   <div class="kutu"><span>${ik('ruzgar','style="width:13px;height:13px"')}Rüzgâr</span><b>${rz} <small>${rb}</small></b><small>${yon(h.wind_direction_10m[i])} · hamle ${rh}</small></div>
   <div class="kutu"><span>${ik('damla','style="width:13px;height:13px"')}Yağış</span><b>%${yo}</b><small>${yg.toFixed(1)} mm</small></div>
   <div class="kutu"><span>${ik('dalga','style="width:13px;height:13px"')}Dalga</span><b>${dalga!=null?dalga.toFixed(1)+' m':'–'}</b><small>${dalga==null?'veri yok':dalga<0.5?'Sakin':dalga<1?'Hafif':dalga<1.5?'Orta':'Yüksek'}</small></div>
-  <div class="kutu"><span>${ik('basinc','style="width:13px;height:13px"')}Basınç</span><b>${Math.round(h.surface_pressure[i])}</b><small>${dp<-0.3?'↓ düşüyor':dp>0.3?'↑ yükseliyor':'→ sabit'}</small></div></div>
- <div class="kart"><div class="baslik"><h3>Düğüm videoları</h3><span style="font-size:12px;color:var(--soluk)">${VIDEOLAR.length} video</span></div>
-  <div class="vlist">${VIDEOLAR.map(([d,a])=>`<div class="vkart" onclick="videoAc('${d}')"><div class="vres" style="background-image:url(video/${d}.jpg)"></div><b>${a}</b></div>`).join('')}</div></div>`;
+  <div class="kutu"><span>${ik('basinc','style="width:13px;height:13px"')}Basınç</span><b>${Math.round(h.surface_pressure[i])}</b><small>${dp<-0.3?'↓ düşüyor':dp>0.3?'↑ yükseliyor':'→ sabit'}</small></div></div>`;
 }
-const VIDEOLAR=[["palomar-dugumu","Palomar"],["klinc-dugumu","Klinç"],["snell-dugumu","Snell"],["uni-dugumu","Uni"],["fg-dugumu","FG"],["cift-uni-dugumu","Çift Uni"],["albright-dugumu","Albright"],["kan-dugumu","Kan düğümü"],["dropper-dugumu","Dropper"],["perfection-loop","Perfection loop"],["kursun-stoperi","Kurşun stoperi"],["samandira-stoperi","Şamandıra stoperi"]];
+const VIDEOLAR=[
+ ["palomar-dugumu","Palomar","İğne ve fırdöndü bağlama","iğne fırdöndü klips zoka bağlama kolay sağlam"],
+ ["klinc-dugumu","Klinç","İğne ve fırdöndü bağlama","clinch iğne fırdöndü bağlama monofilament"],
+ ["snell-dugumu","Snell","İğneyi gövdesinden bağlama","iğne gövde sap düz iğne"],
+ ["uni-dugumu","Uni","İğne, fırdöndü, makaraya bağlama","iğne fırdöndü makara çok amaçlı"],
+ ["fg-dugumu","FG","Örgü ipe lider bağlama","örgü ip pe lider şok misina ekleme spin"],
+ ["cift-uni-dugumu","Çift Uni","İki misinayı ekleme","misina ekleme örgü lider birleştirme"],
+ ["albright-dugumu","Albright","Kalın ve ince misinayı ekleme","misina ekleme kalın ince lider örgü birleştirme"],
+ ["kan-dugumu","Kan düğümü","Aynı kalınlıkta misina ekleme","misina ekleme birleştirme blood kopan misina"],
+ ["dropper-dugumu","Dropper","Ana misinada yan ilmik","köstek yan ilmik çapari dip takımı loop"],
+ ["perfection-loop","Perfection loop","Misina ucuna ilmik","ilmik loop uç halka klips"],
+ ["kursun-stoperi","Kurşun stoperi","Kurşunu misinada sabitleme","kurşun stoper durdurucu dip takımı"],
+ ["samandira-stoperi","Şamandıra stoperi","Kayan şamandırada derinlik","şamandıra stoper derinlik kayan"]];
+const trKucuk=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+function dugumCiz(){const q=trKucuk($('dugumAra').value.trim()),l=VIDEOLAR.filter(v=>!q||q.split(/\s+/).every(w=>trKucuk(v[1]+' '+v[2]+' '+v[3]).includes(w)));
+ $('dugumListe').innerHTML=l.length?l.map(([d,a,k])=>`<div class="vkart" onclick="videoAc('${d}')"><div class="vres" style="background-image:url(video/${d}.jpg)"></div><b>${a}</b><small>${k}</small></div>`).join(''):'<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--soluk)">Bu aramada düğüm yok.</div>'}
 function videoAc(d){const v=$('vid');v.poster='video/'+d+'.jpg';v.src='video/'+d+'.mp4';$('voynat').classList.add('ac');v.play().catch(()=>{})}
 function videoKapat(){const v=$('vid');v.pause();v.removeAttribute('src');v.load();$('voynat').classList.remove('ac')}
 function balikDetay(ad){
