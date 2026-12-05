@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-05T10:15:05.655129+00:00",
+ "guncellendi": "2026-12-05T13:27:48.399886+00:00",
  "haberler": [
   {
    "baliklar": [
@@ -9,10 +9,39 @@
    "bolge": "Marmara",
    "lat": 40.35,
    "lon": 27.97,
-   "baslik": "Bandırma Körfezi'nde palamut bolluğu! Tezgahta fiyat 150 TL'ye düştü",
-   "kaynak": "Son Dakika",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV195UV85MEtxdjdqQVRqX1VkdnR6MF8xek1UMTNVQjJkQ3VlazZIVTFfWG5qd2IzaDJLZjAydDFsOGZVb2kwQlNYcTNtTGRJNk9qOEtMS3d2TnJzLTdlY3JiOExqWWF4RWV6MlJwOXhZLUhiV1NxMlZHRGxQalp1dW12RjJDVGUxS0I0elBiMHNVNnVSLVHSAZYBQVVfeXFMUFdfeVFfOTBLcXY3akFUal9VZHZ0ejBfMXpNVDEzVUIyZEN1ZWs2SFUxX1huandiM2gyS2YwMnQxbDhmVW9pMEJTWHEzbUxkSTZPajhLTEt3dk5ycy03ZWNyYjhMallheEVlejJScDl4WS1IYldTcTJWR0RsUGpadXVtdkYyQ1RlMUtCNHpQYjBzVTZ1Ui1R?oc=5",
-   "tarih": "2026-12-05T07:25:41+00:00",
+   "baslik": "Bandırma'da palamut bolluğu başladı, tanesi 150 liraya düştü",
+   "kaynak": "Haber Ekspres",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOd09oM3M2cl9aVHZYQWtMOHlxb1R6VklDVzNpV1g5TmJaak1UaFRqOExKVThFckJuTm85Q2ZXN1ptbTktc1oyaTBwLTE2T0k4eDZzY2FGRmFmNFUtOG9FTUNNS3p2eWpRd01hNVJDSEdNMjEzRk9jOUxpUUlIRWh4YUJYUFByN3NtN0VvVDlOQUNyampH?oc=5",
+   "tarih": "2026-12-05T11:49:00+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Poyraz dindi, palamut bolluğu başladı! Bandırma’da tanesi 150 TL",
+   "kaynak": "Yeni Asır",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWXh6azZ0cllCWHZIU3ZrREcxMDZNc1hJU1ZuYXRjMVZDY1QwYkxIRHdMdDNEUTViZV83MXBQeWg1cFl0VldYLUcxbXpaX1RuSFpEUEVLLWd5ejV4alR4ZzNrRlg1TlgybDRlLWlESkF4aTN0eExBWHh1ajFMU0RhNHEyZzZYT2YyYk9tcm9neXpSTHhEcDAzR3QtQURrTlk2aVVKS1ZsOHhxbHBiQ1ZIcVBSVWc?oc=5",
+   "tarih": "2026-12-05T11:25:35+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Hamsi",
+    "Palamut"
+   ],
+   "yer": "Samsun",
+   "bolge": "Karadeniz",
+   "lat": 41.3,
+   "lon": 36.33,
+   "baslik": "Samsun'da Hamsi Fiyatları Yükseliyor, Palamut Bolluğu Devam Ediyor",
+   "kaynak": "Mersin Haber",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUlpZWnpNWmMtLWhScHlENDJieU00Z0hqZ1c0Y1FZTDQ4R2RsNzZLOUNLSmRPVFRBVnpBcWJZd1VodDJ0MHdDVTNFeGpvN2tTLXBacE9sMFdCaWxONnpqUERWcDl3ci11dUpzYmlhXzc3YkVNd2JRSUlFRGkwN3hzeUVGRkdYVkVneDZOQTdvX0pKUzFMdkVsUDJNcGJtTHNjanBCbzEzV2XSAVdBVV95cUxNU3J4bU5iQjFGVXhabW1xU3lYMEpPMUFpN0czRXdsMC1iYVBRR2hDX1ZsWVdQTHkwXzlmbklOOHFxZGZ2SGZpakdNWkwwdl9YY1BBYWhZa1U?oc=5",
+   "tarih": "2026-12-05T10:15:00+00:00",
    "tur": "piyasa"
   },
   {
@@ -316,20 +345,6 @@
   },
   {
    "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Rize",
-   "bolge": "Karadeniz",
-   "lat": 41.03,
-   "lon": 40.52,
-   "baslik": "Çayeli Hamsi Festivali'nde 3 ton hamsi ikram edildi - Rize Çayeli haberleri | Yerel Gündem Haberleri",
-   "kaynak": "Yeni Şafak",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQzlsNFNGaG14cGcwUkNhUEFCbWlaQ0xPRGU0bXY4SDQ0elBsRW1tdDhPOF93bFl5eU5qQjZ2X3BDbkRhSHlJaEVhV1E2UXVJR2Jrel9yelljM1JEYzJLbzhXYzE2ZWx6UjExdmRrYnBOYWI5OWF3NmI5aDlDcXNmakYzUVJoRURoVzVvcE5OOVJXUEV0OHR1ZldiLU4tNjJxZFlQcGp5clFZMFRNSHdzbzNGeEJUX1pfcmFWQg?oc=5",
-   "tarih": "2026-11-28T12:44:32+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "Palamut"
    ],
    "yer": "Kastamonu kıyıları",
@@ -413,20 +428,6 @@
    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdmtDck9UMkVQTEN5Q1A5STNudmxkUXNZaHF6NVhlaWFtQ19oUmNscGUtY092V2Ewb0JnQ25JNHNqcEZwNGhBYlgzWWZDUEI1Ym1ab0RwdDR3M2k5ckxRbnNDdkM4WmtMYnB2RzdKSENlWmRmUm40TmktNFJsU3lFeGZ5MnZRaXhFUTBLWDYydnFtNUhXWmc?oc=5",
    "tarih": "2026-11-25T08:00:00+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Levrek"
-   ],
-   "yer": "Giresun",
-   "bolge": "Karadeniz",
-   "lat": 40.92,
-   "lon": 38.39,
-   "baslik": "Giresun’da Amatör Balıkçıdan 5 Kilo 720 Gramlık Dev Levrek!",
-   "kaynak": "Yeni Giresun Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTXEwOWtaSDczVGpUakRNdGNwQXRQbThiMDNvUDJIbUxkVGV1UF9KS1Y3aDlsNnNQMl9jcDN6eFJmdFRaWHlzYWdKaVZmRjM4c0VxeEUwYXhfN0kzdVprSXJTZ3h0TWl5NHAwbnpYekRHckRjSDlfZDE3QWxDNG44dnJ6NkRfNW9LbV9yVTZRY0w1dXNpenNNR2c5TEdEZmJYbkHSAacBQVVfeXFMTjFrWmJjQW1qM3lfUllFM2xlNFNDVEhSbEtwU1dsQktjR0V5UU5TeWhZa1ZNMzNLeU5ieU5mOGNPQTdsUHQwSktOZlFzR1JKcTNhSE5qM3I5Qll2V1o1RXBIdVp1a3F5MHZyalNIbmJnSmg4YWpMSGhpTmwzUGdOQWEwV3p6Nlk2Z2hMWUpUYkRKNTduOEprQjNsM0RwZFVZLTl6bEFMNzQ?oc=5",
-   "tarih": "2026-11-23T10:32:00+00:00",
-   "tur": "av"
   },
   {
    "baliklar": [
