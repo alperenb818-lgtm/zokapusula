@@ -17,7 +17,16 @@
 html,body{background:#03101A;font-family:Inter,-apple-system,system-ui,Roboto,sans-serif;color:var(--yazi);font-size:15px}
 #uyg{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
 button{font-family:inherit;cursor:pointer}
-.ust{padding:18px 18px 10px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:linear-gradient(var(--bg) 75%,#071A2600);z-index:20}
+.ust{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px;position:relative;z-index:20}
+.durumcubugu{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:900}
+.vlist{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.vkart{flex:0 0 108px;scroll-snap-align:start;cursor:pointer}
+.vkart .vres{position:relative;width:108px;height:192px;border-radius:14px;overflow:hidden;background:#0D2737 center/cover no-repeat;border:1px solid var(--cizgi)}
+.vkart .vres:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#071A26cc;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;box-sizing:border-box}
+.vkart b{display:block;font-size:12px;margin-top:6px;line-height:1.25}
+.voynat{position:fixed;inset:0;background:#000;z-index:3000;display:none;align-items:center;justify-content:center}
+.voynat.ac{display:flex}.voynat video{width:100%;height:100%;object-fit:contain}
+.voynat button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;z-index:2}
 .ust img{width:38px;height:38px;border-radius:11px}
 .ust h1{font-size:19px;font-weight:700;letter-spacing:-.2px}.ust small{color:var(--soluk);font-size:12px;display:flex;align-items:center;gap:4px;margin-top:2px}
 .ikon-btn{margin-left:auto;background:var(--y2);border:1px solid var(--cizgi);color:var(--yazi);border-radius:12px;height:38px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:13px}
@@ -100,6 +109,8 @@ label{font-size:12px;color:var(--soluk)}
 .istat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.istat .kutu{text-align:center}
 .istat .kutu span{justify-content:center}
 </style></head><body>
+<div class="durumcubugu"></div>
+<div class="voynat" id="voynat"><button onclick="videoKapat()" aria-label="Kapat">✕</button><video id="vid" controls playsinline preload="none"></video></div>
 <div id="uyg">
  <div class="ust"><img src="logo.svg" alt=""><div><h1 id="baslik">ZokaPusula</h1><small id="altbaslik"></small></div>
   <button class="ikon-btn" onclick="yerSec()"><svg class="i"><use href="#i-pin"/></svg>Konum</button></div>
@@ -140,7 +151,7 @@ label{font-size:12px;color:var(--soluk)}
   <div class="kart"><div class="satir"><div>Yedek al<small>Av günlüğü, testler ve ayarlar dosyaya</small></div><button class="ikon-btn" onclick="yedekAl()">İndir</button></div>
    <div class="satir" style="margin-top:10px"><div>Yedekten yükle<small>Telefon değişince veya uygulamayı silince</small></div><button class="ikon-btn" onclick="$('yedekDosya').click()">Yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" style="display:none" onchange="yedekYukle(this)"></div></div>
   <div class="kart"><div class="satir"><div>Verileri sıfırla<small>Av günlüğü ve ayarlar silinir</small></div><button class="ikon-btn" onclick="if(confirm('Tüm kayıtlar silinsin mi?')){localStorage.clear();location.reload()}">Sıfırla</button></div></div>
-  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.3</p>
+  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.4</p>
  </section>
 </div>
 
@@ -453,8 +464,13 @@ function bugunCiz(){
   <div class="kutu"><span>${ik('ruzgar','style="width:13px;height:13px"')}Rüzgâr</span><b>${rz} <small>${rb}</small></b><small>${yon(h.wind_direction_10m[i])} · hamle ${rh}</small></div>
   <div class="kutu"><span>${ik('damla','style="width:13px;height:13px"')}Yağış</span><b>%${yo}</b><small>${yg.toFixed(1)} mm</small></div>
   <div class="kutu"><span>${ik('dalga','style="width:13px;height:13px"')}Dalga</span><b>${dalga!=null?dalga.toFixed(1)+' m':'–'}</b><small>${dalga==null?'veri yok':dalga<0.5?'Sakin':dalga<1?'Hafif':dalga<1.5?'Orta':'Yüksek'}</small></div>
-  <div class="kutu"><span>${ik('basinc','style="width:13px;height:13px"')}Basınç</span><b>${Math.round(h.surface_pressure[i])}</b><small>${dp<-0.3?'↓ düşüyor':dp>0.3?'↑ yükseliyor':'→ sabit'}</small></div></div>`;
+  <div class="kutu"><span>${ik('basinc','style="width:13px;height:13px"')}Basınç</span><b>${Math.round(h.surface_pressure[i])}</b><small>${dp<-0.3?'↓ düşüyor':dp>0.3?'↑ yükseliyor':'→ sabit'}</small></div></div>
+ <div class="kart"><div class="baslik"><h3>Düğüm videoları</h3><span style="font-size:12px;color:var(--soluk)">${VIDEOLAR.length} video</span></div>
+  <div class="vlist">${VIDEOLAR.map(([d,a])=>`<div class="vkart" onclick="videoAc('${d}')"><div class="vres" style="background-image:url(video/${d}.jpg)"></div><b>${a}</b></div>`).join('')}</div></div>`;
 }
+const VIDEOLAR=[["palomar-dugumu","Palomar"],["klinc-dugumu","Klinç"],["snell-dugumu","Snell"],["uni-dugumu","Uni"],["fg-dugumu","FG"],["cift-uni-dugumu","Çift Uni"],["albright-dugumu","Albright"],["kan-dugumu","Kan düğümü"],["dropper-dugumu","Dropper"],["perfection-loop","Perfection loop"],["kursun-stoperi","Kurşun stoperi"],["samandira-stoperi","Şamandıra stoperi"]];
+function videoAc(d){const v=$('vid');v.poster='video/'+d+'.jpg';v.src='video/'+d+'.mp4';$('voynat').classList.add('ac');v.play().catch(()=>{})}
+function videoKapat(){const v=$('vid');v.pause();v.removeAttribute('src');v.load();$('voynat').classList.remove('ac')}
 function balikDetay(ad){
  const b=BALIKLAR.find(x=>x[0]==ad), aylar=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
  const avim=avlarim.filter(a=>a.balik==ad);
