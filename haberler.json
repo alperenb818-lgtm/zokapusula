@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-05T19:16:29.891704+00:00",
+ "guncellendi": "2026-12-05T22:03:51.653861+00:00",
  "haberler": [
   {
    "baliklar": [
@@ -71,34 +71,6 @@
    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOU1pPSll0MzhlSTJ5Uy1xWllsRWtVclZ5NlFOR3FzbDZvbUQ2ZmJnZW1BSVFDRFlGM21xWnlqV2liR2haSzFidXlUWEpiUmZUYjBoNlRIdDcwU1NIaFJrZmlnTjVuNnNBdXdGN2o0cXdQVExOU2F2YzhOSjJrY2hmZnUzQkNtTkNN0gGIAUFVX3lxTE5TWk9KWXQzOGVJMnlTLXFaWWxFa1VyVnk2UU5HcXNsNm9tRDZmYmdlbUFJUUNEWUYzbXFaeWpXaWJHaFpLMWJ1eVRYSmJSZlRiMGg2VEh0NzBTU0hoUmtmaWdONW42c0F1d0Y3ajRxd1BUTE5TYXZjOE5KMmtjaGZmdTNCQ21OQ00?oc=5",
    "tarih": "2026-12-04T11:58:11+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "İstavrit"
-   ],
-   "yer": "Çanakkale",
-   "bolge": "Marmara",
-   "lat": 40.15,
-   "lon": 26.4,
-   "baslik": "\"Denizin kuru fasulyesi yeşil istavrit\"",
-   "kaynak": "Çanakkale Gündem",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcWplQ0pZUVRvZ1pOdmlxWWdMVnQxbkM1Vnc4bzhJQm5PcHNsUXhjRHpjcnM1TFBnSVcxSURmdmhKeDVvOTFPNGpqdHpkdmFKR3N1Qm5jeVUzNE5jemtjTFV0UTlZdGw3LTBJaXJneDZ0dVVfakxSYXJnOHVEazBfdDFERVRwdknSAYwBQVVfeXFMT3ctRllPTGxKOS1vbUZ5WXdoazlwdlUybWF4SFd6TXNHdEVtOVp6TDU1c1dndHMzQVlaM0prcU03Ql9zMXRNSVd3NVVCZlNZMHMwMXRkUkcxSlhKS3RaNmJ5TTZWa3FtWGljTjV4ejhLejh0LTEyb1cwNVdZRHVPUGJ0cUVRMVo1YWxtWF8?oc=5",
-   "tarih": "2026-12-04T11:32:00+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Levrek"
-   ],
-   "yer": "Rize",
-   "bolge": "Karadeniz",
-   "lat": 41.03,
-   "lon": 40.52,
-   "baslik": "Rize'de Kıyıdan Oltayla 14 Kiloluk Levrek Yakaladı",
-   "kaynak": "Rizedeyiz",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQX1o5THJsVGtnMWdkQVhPMlFPaFJBYXZMRHdXenpOMDJfN2ZuNXNlQXVJMzQ0Tmg0NWhxQXhSUEtnUzNwQlhRNFpiSE9HVVFXc05jdVZ6OG9VbVEzYkNSVU0yUy16YmFQMVhycjU2TllyWjRIR1BPTmM3X0puRzFSOQ?oc=5",
-   "tarih": "2026-12-04T10:26:00+00:00",
-   "tur": "av"
   },
   {
    "baliklar": [
@@ -418,20 +390,6 @@
    "baliklar": [
     "Palamut"
    ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Sinop’ta bu sezon palamut bolluğu balıkçıları sevindirdi",
-   "kaynak": "Canlı Gaste",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdmtDck9UMkVQTEN5Q1A5STNudmxkUXNZaHF6NVhlaWFtQ19oUmNscGUtY092V2Ewb0JnQ25JNHNqcEZwNGhBYlgzWWZDUEI1Ym1ab0RwdDR3M2k5ckxRbnNDdkM4WmtMYnB2RzdKSENlWmRmUm40TmktNFJsU3lFeGZ5MnZRaXhFUTBLWDYydnFtNUhXWmc?oc=5",
-   "tarih": "2026-11-25T08:00:00+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
    "yer": "Ordu",
    "bolge": "Karadeniz",
    "lat": 40.99,
@@ -524,20 +482,6 @@
    "kaynak": "Yeni Asır",
    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZXJjOWhHQ2ZfbEdUU05nM3U5eUU0LTdvMzhaRVpGSGhtVEtFaEUtalkyWHM1d0hzblpBWE9USGxoNkFTaEMwZDdJUlF1Vk1UOXhJdnhkSXYwOG5iV095NUNvLWFNS05XOWJCVEZiT295TlRHRlBYSzNhNy1LaDllaExzWHUwQkVwMm9hTkZOODhPSGdYMHl3MDRjYmVvdllQM1o0WXlacEEydw?oc=5",
    "tarih": "2026-11-22T08:00:00+00:00",
-   "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Akya"
-   ],
-   "yer": "İzmir Körfezi",
-   "bolge": "Ege",
-   "lat": 38.43,
-   "lon": 27.1,
-   "baslik": "İzmir'de 45 kiloluk dev Akya balığını oltayla yakaladılar",
-   "kaynak": "Ege Meclisi",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdnMyNk9FMVVYeHRQLWxBcEV4LU9oNkpXbUJIODF3RDZKMUdwY0VQX2VUaWNKSHVnSE9EMW1nZGU5SWdwX2tzUVd3aHdFbm16bXNVQUlydnVUbXh5RENWeGVLS3lrOXZzYk1YMGV0U1o5NDdqbWpxdGFsQzVrNDEyaGM1RU5PZ2g0UTgw?oc=5",
-   "tarih": "2026-11-21T20:33:00+00:00",
    "tur": "av"
   }
  ]
