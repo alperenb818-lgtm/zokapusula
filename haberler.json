@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-05T22:03:51.653861+00:00",
+ "guncellendi": "2026-12-06T01:35:38.703580+00:00",
  "haberler": [
   {
    "baliklar": [
@@ -247,20 +247,6 @@
   },
   {
    "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Zonguldak",
-   "bolge": "Karadeniz",
-   "lat": 41.46,
-   "lon": 31.79,
-   "baslik": "Zonguldak'ta hamsi kilosu 350 lira, ilgi yoğun | Yerel Haberler",
-   "kaynak": "GZT",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdm0yN24yRU9RRTRmTk9fZ0d5SkFmemN0ZUdlSlUxbU1OYnJCQzJCazZGTlgxYzVsamNKY3FYa1R0RGFIZ2pablFDbjNPbURaQmx0dTNZZkxrdUltbllLNnc5OHVHYmpCc29CMDU1YzROak9kNm9oX2RHX3h1X0VRYWFFYUxtQQ?oc=5",
-   "tarih": "2026-11-30T14:03:53+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
     "Palamut"
    ],
    "yer": "Ordu",
@@ -432,6 +418,20 @@
    "baliklar": [
     "Palamut"
    ],
+   "yer": "İstanbul Boğazı",
+   "bolge": "Marmara",
+   "lat": 41.1,
+   "lon": 29.06,
+   "baslik": "Palamut boğazdan geri dönerek Karadeniz’de bolluğu sürdürdü",
+   "kaynak": "Aydınlık",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDVXWGR0T1U5emVYN1IxUXRtR01qUHBJQ3EwRU9wY1d2VGVrZWNELWptWldRSXdNUFRhYjZYTlEtbEhUU0JJYmU2Mm01ZHlvVHROVDltdk1jdm8xQmJaOXU5RFNyNFpDSEpZZEg1Nl96c01JS2huaE9rMkkyaU9Tb3dUTEJEQW1STG1mU0drSDJaNW1MYUN5Yl9R?oc=5",
+   "tarih": "2026-11-22T11:30:00+00:00",
+   "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
    "yer": "Trabzon",
    "bolge": "Karadeniz",
    "lat": 41.0,
@@ -455,6 +455,20 @@
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQlh5MkxGc3hnbWp3TGlJOW9TY3FWZHZpS3NFMHhyTV9EQjJEdWZXdnFQYmhnTktPYm9JVTN4N29ONGlIemg3cmJyU2t4QkJJcXhvUzJnbVhIcTM4aGVDbkJZVk5uV2JwVWV5X1FZdndiQlROazlldUdhTmtmS1lLQVFXNA?oc=5",
    "tarih": "2026-11-22T08:00:00+00:00",
    "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Ordu",
+   "bolge": "Karadeniz",
+   "lat": 40.99,
+   "lon": 37.88,
+   "baslik": "Ordu'da palamut bolluğu tezgahlara yansıdı! İşte balık fiyatları",
+   "kaynak": "Haber61",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOFotZmR5UXRzQl8yaV9pS1VkbVFZaEh1RXA4TVpNRHJ3M0kyQ19sWXB5aWpRSmpKRnBHTlpQZkp5UVFWbHI3a1ZMX3JTVUx4eTVBR2JIWTRjeTh5RFgwTnZtakltMTIxLWo3LWVfOVdLTDNXbEhjcjZZWDVWdzZPWkFfMW5xSUJEakZucERBQi02aHpTSXR6WWlNRnl1V3NL?oc=5",
+   "tarih": "2026-11-22T08:00:00+00:00",
+   "tur": "piyasa"
   },
   {
    "baliklar": [
