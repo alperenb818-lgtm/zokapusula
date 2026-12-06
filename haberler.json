@@ -1,6 +1,93 @@
 {
- "guncellendi": "2026-12-06T07:35:54.860988+00:00",
+ "guncellendi": "2026-12-06T10:11:52.959368+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "Palamut",
+    "Hamsi"
+   ],
+   "yer": "Samsun",
+   "bolge": "Karadeniz",
+   "lat": 41.3,
+   "lon": 36.33,
+   "baslik": "Samsun’da palamut 90, hamsi 250 lira",
+   "kaynak": "Hey Haber",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVGlyRXlPdi01WWZkc1RiOVRjeTVaLW1rbHlMaklkOUVLR2x6M1RWcnV3NVc1bmVNNzR2RTdNXzk0YmVfWF8yek15RjM2ZExpNHdJU2hMTDZ6RWR4NGtoN3JaZHVpMlhIVlR6NTBqSm5ndDU5Mmx2a09RVm1EaXhwbG1TbTN2SW1WeWc?oc=5",
+   "tarih": "2026-12-06T09:38:36+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Palamut",
+    "Hamsi",
+    "İstavrit"
+   ],
+   "yer": "İstanbul",
+   "bolge": "Marmara",
+   "lat": 41.03,
+   "lon": 29.0,
+   "baslik": "Palamut ve hamsinin ardından istavrit bolluğu başladı! İstanbul'da kilosu 200 TL'den 50 TL'ye düştü",
+   "kaynak": "Yirmidort.tv",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZm9OZjBJZHN2X015blZZVjFHZTBOZkZBX1psakpPV3ZnVlAxX19Oak9IanpscTJabzFoU2tuMzZ6ODJ0aXVVNXVWTE9PNWdsTXdhTEwwT3U4Z0M0ajJ4c0Njall0eE1hd05oUnNDbXZrSXc4cFF2VTJZeUc4ODg0bG14cUhjLVhwOTUtM3VYS0t0empYVUpDNjFEV0JHNUlGOFgtZmh5ckRDNGRDQldwWk11Zkpuc2hpRTJNRlNZUS1xbFJIT1FBcGVQOW5adw?oc=5",
+   "tarih": "2026-12-06T09:04:00+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "İstavrit"
+   ],
+   "yer": "İstanbul",
+   "bolge": "Marmara",
+   "lat": 41.03,
+   "lon": 29.0,
+   "baslik": "İstanbul'da istavritin kilosu 50 TL’ye düştü",
+   "kaynak": "Notbir",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QNnp2NzJscEoxNU9lOWI2MDE3aDlQcmtSYVZxN3cxb3FZNXNyV1UtSHcwSXRBUldPX2ZSZEhza1RpZVd6TUVuOExEYUVuOEItUWMxT3RkckFGUGZYaWtGT2ZrMXpMbGpEcXM4UHVBdXE2dDNFVnhTRHExWEFacnM?oc=5",
+   "tarih": "2026-12-06T08:41:09+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "İstavrit"
+   ],
+   "yer": "İstanbul",
+   "bolge": "Marmara",
+   "lat": 41.03,
+   "lon": 29.0,
+   "baslik": "İstanbul Beylikdüzü'nde İstavritin Kilosu 50 TL'ye Geriledi",
+   "kaynak": "Mersin Haber",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaEc1ZE4yZWFCTzV3Wm9XQXItRVZQZXZSRnM5SjZsVXVKb0V5aWU4U3BQTnFQQzdLRHR0WWV6c0NTb3VMejhuQ2NtRmdEZVV6SjFKSThwWnV1aUpJYTgtNmJuc0gyWXFsdzhQdXlKSkUtQkROX2FLVGhiTHM4WUhNb0hySGRrWDFVOUFTRjVfTWlKdmd6NjYwYmZUOHpBTzjSAVdBVV95cUxPXzBSN1hnbWRNVUVQM2xOMkI4RU1HT2Z6ZlpYbEpnME1lVEhiWWFVYVZxYWQyNlhKZWlYMWNHN2FncHlpdTJRbTZ2bUg1RVJHcENEU0F2cGc?oc=5",
+   "tarih": "2026-12-06T08:23:00+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Bandırma palamut bolluğu: Hale 2 bin 350 kasa balık geldi",
+   "kaynak": "Haber Kenti",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNazNoMlhHeC0tVWFLSE5wMkZCVDllaWcyN0pSUjQweU8xSmVJMEktLWlxakNFM0dpd3FoZHljSVRjcEFzNzhFTFhNU3hyN2NvLU13VUFSOVprRUx1R3liMnlrX1ZJTnprQTFEUTFqUFdPRFR6QkhFM0ZMN0tobUY2SmRsZlAyQ2JzUWdz?oc=5",
+   "tarih": "2026-12-06T08:00:52+00:00",
+   "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Balıkesir Bandırma'da Palamut Bolluğu Yaşanıyor",
+   "kaynak": "Mersin Haber",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbTlGTjMzNXhvZWs5c2x6OXh5b0FZcVU4eGpGSVNsSHNUNC1CX3A4cG4yR2QwUnlDYzJDdVFUWVdyWDBpd0JoUk51UEVKRWpHTUN2UnJfUTdjcGxqamQxcWtfNzVUaHVtVG1wbTQxRGlfa0h3NnM0VWhiVTV4RnZfUV9ybmRrTGZGT2dSWmFQOUPSAVdBVV95cUxQSEZVV2xNWXM2XzVIQ0lmWkJLT0hkYmh0VGl0QjlsNUxIb3NPelNPRXFWS0NVRmdOUWJuTldqMXhEeXhlLXFaRFBLU3Z0VWR0bkdKVUhRQkE?oc=5",
+   "tarih": "2026-12-06T07:50:00+00:00",
+   "tur": "haber"
+  },
   {
    "baliklar": [
     "Palamut",
@@ -14,6 +101,20 @@
    "kaynak": "Ordu Olay Gazetesi",
    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPV0NSQnhxWWtXV3hIVll2R2dGbF9Jc3VobGNsWXZVSlZQc3IxNmZhNEh1ZFYxU3hEVk5iZkI5SDRqQnFNc01jOW0yci1UWU1WY21yejdrakJLcVhHOUxrSTZ1MGd2ZktlNXNNYjhZaW0yLVR6dWM3V00tZFg1b204M1REazE4bGRpYzRJTi03dlcwMnFvV2Qwa0VHSmsyOUVOMG4wam1kNHM3NTEwNGdzcG42Z2xBVE9yS1JXX3VzbDNTVTJwY2hMcENzWmJWc2ZraEZqMDJBZWNuRVJIUzdzb0g2bGsyWmtYeExKb29R0gHuAUFVX3lxTE9XQ1JCeHFZa1dXeEhWWXZHZ0ZsX0lzdWhsY2xZdlVKVlBzcjE2ZmE0SHVkVjFTeERWTmJmQjlINGpCcU1zTWM5bTJyLVRZTVZjbXJ6N2tqQktxWEc5TGtJNnUwZ3ZmS2U1c01iOFlpbTItVHp1YzdXTS1kWDVvbTgzVERrMThsZGljNElOLTd2VzAycW9XZDBrRUdKazI5RU4wbjBqbWQ0czc1MTA0Z3NwbjZnbEFUT3JLUldfdXNsM1NVMnBjaExwQ3NaYlZzZmtoRmowMkFlY25FUkhTN3NvSDZsazJaa1h4TEpvb1E?oc=5",
    "tarih": "2026-12-06T06:00:00+00:00",
+   "tur": "haber"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bursa kıyıları",
+   "bolge": "Marmara",
+   "lat": 40.4,
+   "lon": 28.9,
+   "baslik": "Marmara’da palamut bolluğu",
+   "kaynak": "Olay Gazetesi Bursa",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ITExCQWVrNnYwVzZNelJ5akpIWFFUMHM2bFBPeTZWSC0tcDVFRGwyN1U2NWo0eE1teTZtdzhYTUE2UVRiSFp4QkVSMlMzTjdnek0ydzVyRFdBNHFpQWowLWkyTXo0RWpBNmxNWnZoa0w?oc=5",
+   "tarih": "2026-12-05T20:34:12+00:00",
    "tur": "haber"
   },
   {
@@ -262,17 +363,17 @@
   },
   {
    "baliklar": [
-    "İstavrit"
+    "Hamsi"
    ],
-   "yer": "Amasra",
+   "yer": "Zonguldak",
    "bolge": "Karadeniz",
-   "lat": 41.75,
-   "lon": 32.39,
-   "baslik": "Amasra: İSTAVRİT BOLLUĞU",
-   "kaynak": "Abana Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1OelpYRTR5aVE4SXpxbmUwMVJ4dmVCTUM0SUN1Nmo3d2prU3RDajRRek1jQ2w3VUhFNzVEemNiTTFYa3N4di1reDNKVHYzYjdpNGthM0JyWExHRGJyRmc?oc=5",
-   "tarih": "2026-11-30T04:49:05+00:00",
-   "tur": "haber"
+   "lat": 41.46,
+   "lon": 31.79,
+   "baslik": "Zonguldak'ta hamsi kilosu 350 lira, ilgi yoğun | Yerel Haberler",
+   "kaynak": "GZT",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdm0yN24yRU9RRTRmTk9fZ0d5SkFmemN0ZUdlSlUxbU1OYnJCQzJCazZGTlgxYzVsamNKY3FYa1R0RGFIZ2pablFDbjNPbURaQmx0dTNZZkxrdUltbllLNnc5OHVHYmpCc29CMDU1YzROak9kNm9oX2RHX3h1X0VRYWFFYUxtQQ?oc=5",
+   "tarih": "2026-11-30T14:03:53+00:00",
+   "tur": "piyasa"
   },
   {
    "baliklar": [
@@ -314,20 +415,6 @@
    "kaynak": "Kastamonu Gündem Gazetesi",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVGlfd1Z2LUJHekVSR21pVzFBdGNXMUU4Y3p6bXptWkh1S281Z3NONmdOSTYwMlN1dy1qc0FqaVF5UlN3UDRYTjNsajJVVG0zT19iOHlBVHctdFFWZUwtSy1uLVhqdktYbFl1LWpySU4yTFVDMzI3dlhjYjVjTllJRlowONIBiAFBVV95cUxOMHdCYnZIbV8yaWl6VU9jSzdmM0o1QUZYZjBRdm9JZHVaTFFza1ltTm8zRjZuWEZRdm1RZ09KZHhERnY5eFdDVzM4VnZkTThNOG1ia2JBZWFkWVU1U0ttOEJ6T1ZnU05abDdnNm5MMVZpSkhXc1FVQ3NOcnJ0c21IbklkeEtWdnF3?oc=5",
    "tarih": "2026-11-28T09:47:44+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Sinop",
-   "bolge": "Karadeniz",
-   "lat": 42.02,
-   "lon": 35.15,
-   "baslik": "Sinoplular ve balıkçılar hamsinin yolunu gözlüyor",
-   "kaynak": "Vitrin Haber",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYWxsR2RPUXdtQTg4cGYwVGdTYlFtdlZpbW9haXVRczRVNEV5dVk0YVhBTE16bUxXZnhnbllpa3ZqQXNFNG1Edzdua2pIamthbkw0NzAwbk9tbEZ5SmltcWtMM3lUTDdhZWxpd3N3VjFYd2k3clBTOGJMVWpVa1g0MVBhdw?oc=5",
-   "tarih": "2026-11-28T06:41:00+00:00",
    "tur": "haber"
   },
   {
@@ -414,62 +501,6 @@
    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDVXWGR0T1U5emVYN1IxUXRtR01qUHBJQ3EwRU9wY1d2VGVrZWNELWptWldRSXdNUFRhYjZYTlEtbEhUU0JJYmU2Mm01ZHlvVHROVDltdk1jdm8xQmJaOXU5RFNyNFpDSEpZZEg1Nl96c01JS2huaE9rMkkyaU9Tb3dUTEJEQW1STG1mU0drSDJaNW1MYUN5Yl9R?oc=5",
    "tarih": "2026-11-22T11:30:00+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Bursa kıyıları",
-   "bolge": "Marmara",
-   "lat": 40.4,
-   "lon": 28.9,
-   "baslik": "Palamut sezonu bitmedi! Karadeniz’de şaşırtan bolluk",
-   "kaynak": "Bursa Basın",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQlh5MkxGc3hnbWp3TGlJOW9TY3FWZHZpS3NFMHhyTV9EQjJEdWZXdnFQYmhnTktPYm9JVTN4N29ONGlIemg3cmJyU2t4QkJJcXhvUzJnbVhIcTM4aGVDbkJZVk5uV2JwVWV5X1FZdndiQlROazlldUdhTmtmS1lLQVFXNA?oc=5",
-   "tarih": "2026-11-22T08:00:00+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Ordu",
-   "bolge": "Karadeniz",
-   "lat": 40.99,
-   "lon": 37.88,
-   "baslik": "Ordu'da palamut bolluğu tezgahlara yansıdı! İşte balık fiyatları",
-   "kaynak": "Haber61",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOFotZmR5UXRzQl8yaV9pS1VkbVFZaEh1RXA4TVpNRHJ3M0kyQ19sWXB5aWpRSmpKRnBHTlpQZkp5UVFWbHI3a1ZMX3JTVUx4eTVBR2JIWTRjeTh5RFgwTnZtakltMTIxLWo3LWVfOVdLTDNXbEhjcjZZWDVWdzZPWkFfMW5xSUJEakZucERBQi02aHpTSXR6WWlNRnl1V3NL?oc=5",
-   "tarih": "2026-11-22T08:00:00+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Akya"
-   ],
-   "yer": "Fethiye",
-   "bolge": "Akdeniz",
-   "lat": 36.62,
-   "lon": 29.11,
-   "baslik": "Fethiye'de Cengiz Kutlu oltayla 55 kiloluk akya balığı yakaladı",
-   "kaynak": "Yorumla",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOWxVVWZTSEN6OGxPZGVoQ2NHT2VGWTVjV3Rvd0VOLWt2aVBtM181ZDN3OUYyT0tTLVZ6S0JaZDhwcF91Y1AwSmhydVVDRElEb05KazZSQ2pLakVWT2JrTE55VDRIdDVLUkE5UHk4TVIwY1Q5WUdfNWg3SFFmUTUtWjZNT2gtdnIzX080NUgzV1VIcUJReEpTdl9QNFF3QUJxaTJB?oc=5",
-   "tarih": "2026-11-22T08:00:00+00:00",
-   "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Akya"
-   ],
-   "yer": "Fethiye",
-   "bolge": "Akdeniz",
-   "lat": 36.62,
-   "lon": 29.11,
-   "baslik": "Fethiye açıklarında oltayla 55 kiloluk akya balığı avladı",
-   "kaynak": "Yeni Asır",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZXJjOWhHQ2ZfbEdUU05nM3U5eUU0LTdvMzhaRVpGSGhtVEtFaEUtalkyWHM1d0hzblpBWE9USGxoNkFTaEMwZDdJUlF1Vk1UOXhJdnhkSXYwOG5iV095NUNvLWFNS05XOWJCVEZiT295TlRHRlBYSzNhNy1LaDllaExzWHUwQkVwMm9hTkZOODhPSGdYMHl3MDRjYmVvdllQM1o0WXlacEEydw?oc=5",
-   "tarih": "2026-11-22T08:00:00+00:00",
-   "tur": "av"
   }
  ]
 }
