@@ -1,6 +1,21 @@
 {
- "guncellendi": "2026-12-06T04:20:06.369684+00:00",
+ "guncellendi": "2026-12-06T07:35:54.860988+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "Palamut",
+    "Hamsi"
+   ],
+   "yer": "Ordu",
+   "bolge": "Karadeniz",
+   "lat": 40.99,
+   "lon": 37.88,
+   "baslik": "Karadeniz’de Palamut Bolluğu Sürüyor, Hamsi Cep Yakıyor! Balıkçılar Uyardı: “Bu Sene Vatandaşlar Ucuz Hamsi Yiyemezler”",
+   "kaynak": "Ordu Olay Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPV0NSQnhxWWtXV3hIVll2R2dGbF9Jc3VobGNsWXZVSlZQc3IxNmZhNEh1ZFYxU3hEVk5iZkI5SDRqQnFNc01jOW0yci1UWU1WY21yejdrakJLcVhHOUxrSTZ1MGd2ZktlNXNNYjhZaW0yLVR6dWM3V00tZFg1b204M1REazE4bGRpYzRJTi03dlcwMnFvV2Qwa0VHSmsyOUVOMG4wam1kNHM3NTEwNGdzcG42Z2xBVE9yS1JXX3VzbDNTVTJwY2hMcENzWmJWc2ZraEZqMDJBZWNuRVJIUzdzb0g2bGsyWmtYeExKb29R0gHuAUFVX3lxTE9XQ1JCeHFZa1dXeEhWWXZHZ0ZsX0lzdWhsY2xZdlVKVlBzcjE2ZmE0SHVkVjFTeERWTmJmQjlINGpCcU1zTWM5bTJyLVRZTVZjbXJ6N2tqQktxWEc5TGtJNnUwZ3ZmS2U1c01iOFlpbTItVHp1YzdXTS1kWDVvbTgzVERrMThsZGljNElOLTd2VzAycW9XZDBrRUdKazI5RU4wbjBqbWQ0czc1MTA0Z3NwbjZnbEFUT3JLUldfdXNsM1NVMnBjaExwQ3NaYlZzZmtoRmowMkFlY25FUkhTN3NvSDZsazJaa1h4TEpvb1E?oc=5",
+   "tarih": "2026-12-06T06:00:00+00:00",
+   "tur": "haber"
+  },
   {
    "baliklar": [
     "Hamsi"
@@ -247,20 +262,6 @@
   },
   {
    "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Ordu",
-   "bolge": "Karadeniz",
-   "lat": 40.99,
-   "lon": 37.88,
-   "baslik": "Geçen yıl 10 tondu, bu yıl palamut bolluğu zorladı ama gelenek bozulmadı: Ordu’da 7’nci kez kurulan sofrada 5 ton balık bitti",
-   "kaynak": "KARAR",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUmhhSVIzTzNaVTViX01pcEdFWlh4NTVjdGU1VWkzVDJpbkNSMXlRd2xRLU1id1A3VGZLanVTRWV2WWRTQU5VNzhCTzVhUERDOC1NSURmYy1lT0NVcEdlTURYTjhhTU9IczlUTjA1dDRmWjVKdzVoY05HVm82cWJCZmhUb1d6OHl4bDlKaHl1bEZZR2N0d1JhY3BLVXdPOXREWjg0TzBMUzV3d3RUVkhiYnZFUzJHTko4?oc=5",
-   "tarih": "2026-11-30T07:10:16+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "İstavrit"
    ],
    "yer": "Amasra",
@@ -289,31 +290,17 @@
   },
   {
    "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Ordu",
-   "bolge": "Karadeniz",
-   "lat": 40.99,
-   "lon": 37.88,
-   "baslik": "7. Geleneksel Hamsi Festivali Yoğun Katılımla Yapıldı",
-   "kaynak": "Ordu Ulak",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeXo2S3ltaTloM09WcjdYUjB6UGtDelBfelRsUDBtR3pJekZqSkgzT2NyMHNMSVFlZnVib0pPeXNoX1pmd3gwVXF2X1RmUVRZeXJGRDlvMmw4WDVGUlB3Y2lnTXl2OFc3QTJmTTdZd1p6Nk84UGJLSGlFU1JfRTRyMEcwM1JaOVc0eEo4?oc=5",
-   "tarih": "2026-11-29T21:17:29+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "Palamut"
    ],
    "yer": "Trabzon",
    "bolge": "Karadeniz",
    "lat": 41.0,
    "lon": 39.72,
-   "baslik": "Trabzon balık tezgahlarında palamut dönemi sona eriyor",
-   "kaynak": "Giresun İleri",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObzduSElPUXZaMWYyQnIzQ2VZczgzVEUyclRQeUh4QTEyaGR3Ylo5Uy03ZXBBRVlrWk9uRk92N2p5bEEzc3ZHVjlodTFqSzdVdUtHS0FxRU1oTDFReFdfdS1HajJ6UE9ZOTJ1cWJwbnQwSFVNeHM0XzdidlIwVkVSckx6ZFg3eG1zZmpTRUpMd2x0S2c?oc=5",
-   "tarih": "2026-11-29T11:34:12+00:00",
-   "tur": "piyasa"
+   "baslik": "Trabzon’da palamut sezonu kapanıyor",
+   "kaynak": "Alanya Postası",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKeU9xaXVQV3lKOUU1YnVxT3QwZUdUQkNiaVVQQndJclpBU3FmQ0FoSHVQUGFBT2VsWmN6NXJMOGRPNXJjVF91ZFF1eWxzVk9OeFFiQjhoOVAxS2VDcktEQ1kzb3loU1NFakJ4VG9ndnVCZmEyVnc?oc=5",
+   "tarih": "2026-11-29T14:35:00+00:00",
+   "tur": "haber"
   },
   {
    "baliklar": [
