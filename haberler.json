@@ -1,6 +1,20 @@
 {
- "guncellendi": "2026-12-06T10:11:52.959368+00:00",
+ "guncellendi": "2026-12-06T13:22:47.802913+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Diyarbakır palamuta doyacak: Bandırma'dan 35 bin sevkiyat",
+   "kaynak": "Mücadele Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeVl6V0M4SWNWNjc1YXdRZUltVjlRNWtuLXNiUzJOLWlTcVdCTzVncmpXakZNcGZvVXZsby14N1pzY1RqZjVoUUFZSFlrQW1FbXl2bmsxMmktdWFZQWcxek90dkJFem5GbEZLb3E5a09ZNFNnQkNvN20wR2xnaGVDUGZNTUQ0OGpnN29oQU9MRjNKeC1KZUE?oc=5",
+   "tarih": "2026-12-06T10:48:00+00:00",
+   "tur": "haber"
+  },
   {
    "baliklar": [
     "Palamut",
@@ -40,10 +54,10 @@
    "bolge": "Marmara",
    "lat": 41.03,
    "lon": 29.0,
-   "baslik": "İstanbul'da istavritin kilosu 50 TL’ye düştü",
-   "kaynak": "Notbir",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QNnp2NzJscEoxNU9lOWI2MDE3aDlQcmtSYVZxN3cxb3FZNXNyV1UtSHcwSXRBUldPX2ZSZEhza1RpZVd6TUVuOExEYUVuOEItUWMxT3RkckFGUGZYaWtGT2ZrMXpMbGpEcXM4UHVBdXE2dDNFVnhTRHExWEFacnM?oc=5",
-   "tarih": "2026-12-06T08:41:09+00:00",
+   "baslik": "İstanbul sofralarında istavrit bereketi: kilo 50 liraya indi",
+   "kaynak": "Aksiyon.com.TR",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTG43TVktbW9Ecy1mY1R4dWlIUm8tNUd4UzRHWWV2SkVyT3l1STZ2Mk1tSnRVcFBTeWhMblNEX25zRURjdGlVZ3NSOFFsYV85QzJnRW4wZkdmd09saVhoaVQzYnQwTHBDN0hoaDI5cHRpcU00N0F6aERsdHI0N1FENEdwYktZdlFlbm9JWnpsclBETE0xSjVOeGc5Umlod9IBngFBVV95cUxOTG43TVktbW9Ecy1mY1R4dWlIUm8tNUd4UzRHWWV2SkVyT3l1STZ2Mk1tSnRVcFBTeWhMblNEX25zRURjdGlVZ3NSOFFsYV85QzJnRW4wZkdmd09saVhoaVQzYnQwTHBDN0hoaDI5cHRpcU00N0F6aERsdHI0N1FENEdwYktZdlFlbm9JWnpsclBETE0xSjVOeGc5Umlodw?oc=5",
+   "tarih": "2026-12-06T08:49:43+00:00",
    "tur": "piyasa"
   },
   {
@@ -54,10 +68,10 @@
    "bolge": "Marmara",
    "lat": 41.03,
    "lon": 29.0,
-   "baslik": "İstanbul Beylikdüzü'nde İstavritin Kilosu 50 TL'ye Geriledi",
-   "kaynak": "Mersin Haber",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaEc1ZE4yZWFCTzV3Wm9XQXItRVZQZXZSRnM5SjZsVXVKb0V5aWU4U3BQTnFQQzdLRHR0WWV6c0NTb3VMejhuQ2NtRmdEZVV6SjFKSThwWnV1aUpJYTgtNmJuc0gyWXFsdzhQdXlKSkUtQkROX2FLVGhiTHM4WUhNb0hySGRrWDFVOUFTRjVfTWlKdmd6NjYwYmZUOHpBTzjSAVdBVV95cUxPXzBSN1hnbWRNVUVQM2xOMkI4RU1HT2Z6ZlpYbEpnME1lVEhiWWFVYVZxYWQyNlhKZWlYMWNHN2FncHlpdTJRbTZ2bUg1RVJHcENEU0F2cGc?oc=5",
-   "tarih": "2026-12-06T08:23:00+00:00",
+   "baslik": "İstanbul'da istavritin kilosu 50 TL’ye düştü",
+   "kaynak": "Notbir",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QNnp2NzJscEoxNU9lOWI2MDE3aDlQcmtSYVZxN3cxb3FZNXNyV1UtSHcwSXRBUldPX2ZSZEhza1RpZVd6TUVuOExEYUVuOEItUWMxT3RkckFGUGZYaWtGT2ZrMXpMbGpEcXM4UHVBdXE2dDNFVnhTRHExWEFacnM?oc=5",
+   "tarih": "2026-12-06T08:41:09+00:00",
    "tur": "piyasa"
   },
   {
@@ -76,20 +90,6 @@
   },
   {
    "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Bandırma",
-   "bolge": "Marmara",
-   "lat": 40.35,
-   "lon": 27.97,
-   "baslik": "Balıkesir Bandırma'da Palamut Bolluğu Yaşanıyor",
-   "kaynak": "Mersin Haber",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbTlGTjMzNXhvZWs5c2x6OXh5b0FZcVU4eGpGSVNsSHNUNC1CX3A4cG4yR2QwUnlDYzJDdVFUWVdyWDBpd0JoUk51UEVKRWpHTUN2UnJfUTdjcGxqamQxcWtfNzVUaHVtVG1wbTQxRGlfa0h3NnM0VWhiVTV4RnZfUV9ybmRrTGZGT2dSWmFQOUPSAVdBVV95cUxQSEZVV2xNWXM2XzVIQ0lmWkJLT0hkYmh0VGl0QjlsNUxIb3NPelNPRXFWS0NVRmdOUWJuTldqMXhEeXhlLXFaRFBLU3Z0VWR0bkdKVUhRQkE?oc=5",
-   "tarih": "2026-12-06T07:50:00+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "Palamut",
     "Hamsi"
    ],
@@ -99,7 +99,7 @@
    "lon": 37.88,
    "baslik": "Karadeniz’de Palamut Bolluğu Sürüyor, Hamsi Cep Yakıyor! Balıkçılar Uyardı: “Bu Sene Vatandaşlar Ucuz Hamsi Yiyemezler”",
    "kaynak": "Ordu Olay Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPV0NSQnhxWWtXV3hIVll2R2dGbF9Jc3VobGNsWXZVSlZQc3IxNmZhNEh1ZFYxU3hEVk5iZkI5SDRqQnFNc01jOW0yci1UWU1WY21yejdrakJLcVhHOUxrSTZ1MGd2ZktlNXNNYjhZaW0yLVR6dWM3V00tZFg1b204M1REazE4bGRpYzRJTi03dlcwMnFvV2Qwa0VHSmsyOUVOMG4wam1kNHM3NTEwNGdzcG42Z2xBVE9yS1JXX3VzbDNTVTJwY2hMcENzWmJWc2ZraEZqMDJBZWNuRVJIUzdzb0g2bGsyWmtYeExKb29R0gHuAUFVX3lxTE9XQ1JCeHFZa1dXeEhWWXZHZ0ZsX0lzdWhsY2xZdlVKVlBzcjE2ZmE0SHVkVjFTeERWTmJmQjlINGpCcU1zTWM5bTJyLVRZTVZjbXJ6N2tqQktxWEc5TGtJNnUwZ3ZmS2U1c01iOFlpbTItVHp1YzdXTS1kWDVvbTgzVERrMThsZGljNElOLTd2VzAycW9XZDBrRUdKazI5RU4wbjBqbWQ0czc1MTA0Z3NwbjZnbEFUT3JLUldfdXNsM1NVMnBjaExwQ3NaYlZzZmtoRmowMkFlY25FUkhTN3NvSDZsazJaa1h4TEpvb1E?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOYjJCeWJjOHRMSTZBTjlYOWhjUHNHVTlMZVBwMmRSLU5xN1dGd2oyTW00TjlSa1ZtWEZxd1g3UHNvSEVGd0J0VEpRWVdHcGMtei1obWpveW9la1ladXhRek5lekZjWEZicXlhTkxMRFcydXZLbEVDQjFXdG4yU2MzYjFobm84Yk9Qc3BPV1QweVBEQzZBaTZySDhVWi16d01QV1NhQllFSVRSUnpUcVk1aFhlbS05a3VCUWpVWXhid1pPUENwSk5BaTdQd19WUEl6a3pTaTE3WWJIMUU5VzBlTXp6U09sQmdO0gHuAUFVX3lxTE9XQ1JCeHFZa1dXeEhWWXZHZ0ZsX0lzdWhsY2xZdlVKVlBzcjE2ZmE0SHVkVjFTeERWTmJmQjlINGpCcU1zTWM5bTJyLVRZTVZjbXJ6N2tqQktxWEc5TGtJNnUwZ3ZmS2U1c01iOFlpbTItVHp1YzdXTS1kWDVvbTgzVERrMThsZGljNElOLTd2VzAycW9XZDBrRUdKazI5RU4wbjBqbWQ0czc1MTA0Z3NwbjZnbEFUT3JLUldfdXNsM1NVMnBjaExwQ3NaYlZzZmtoRmowMkFlY25FUkhTN3NvSDZsazJaa1h4TEpvb1E?oc=5",
    "tarih": "2026-12-06T06:00:00+00:00",
    "tur": "haber"
   },
@@ -273,20 +273,6 @@
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRXRwTW00Q01uODBWQUVsSjlIc3BHQkVqVTg5NllNUFhySWRycllodnZ0VHp3Wmhtbkl0Z0pFZHlkSTBjR01NZUFVWHJwejB0ZEhqWDlldm9LMzgwOG8yNUlaUkRDNDhJQVVRRWtkT19uam4zdlNDRFo5cXJOSWZjbmVhMGJiZUg4czVqUGZPbkxybDgycXhoZE5EOUh4NFhnVk5aMTFvLWY0MGxIOW1scFV1QWlINElRa1hWRkR3SkFmS0E4NzhB?oc=5",
    "tarih": "2026-12-02T13:26:57+00:00",
    "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Ordu",
-   "bolge": "Karadeniz",
-   "lat": 40.99,
-   "lon": 37.88,
-   "baslik": "Balık Tezgâhları Renklendi: Palamut Aralık Ayında da Yerini Koruyor",
-   "kaynak": "Ordu Olay Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZzJ4ZWxDbURzQnBfX18tQ21uYVpFOVgyR0t0Zjd4TmRieFJqZkF4aVlCV05COFJNTTRDd2FFZm03ZW9kUjU2eFk3VVZ2ZFJkU1htMTN3bGM1MzZEUVk3NVY5NkJ4MjljQ3dYYXNiZEVXLXkyYll3QXdsSUlGSXVydEk4dTl4S3FsWjR2blYwR05LT2gwd1ZZbXN5cmhxNnJRanlsQjBOTFp2UdIBrwFBVV95cUxNd1N0eXhVS2I0WDBXLXQtN0xocEszV1NaZG9hbDl1cVU0dmp5c2twc1ZLbEhDRUpLQzRjLWtuMl9WYUxnWFFqemdTdUNfQ0tiNFh5SVZKRVBLekJySnJ0dFlDRW05OFJoWVZra2xEQ0dUMWFqZlUxci1LWmphUnpGcXZ5N3oyVmtjTTFhdTdHRnViVkdSWE9Ba3l0Zk9IN21GUXZhdHpDUm5JQ01Qa2JN?oc=5",
-   "tarih": "2026-12-02T10:24:00+00:00",
-   "tur": "piyasa"
   },
   {
    "baliklar": [
@@ -487,20 +473,6 @@
    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaG1fLTJoMHJhR1dGand6MjhWLWNvbk9hZTRqS3FpRU5Vbl9iSnBrUUM4cnE3b0c1LU1pTGxIcS1GNWN0MG1TQk5iVHh0Z0F5Wng0MGxYb3pLckhleUxwQnlscE13NUVRQzcwRDN5VWJNS003aDI0YzcxcDhJSFFDaGcteU9Kd2JPeVE?oc=5",
    "tarih": "2026-11-22T16:05:03+00:00",
    "tur": "av"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "İstanbul Boğazı",
-   "bolge": "Marmara",
-   "lat": 41.1,
-   "lon": 29.06,
-   "baslik": "Palamut boğazdan geri dönerek Karadeniz’de bolluğu sürdürdü",
-   "kaynak": "Aydınlık",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDVXWGR0T1U5emVYN1IxUXRtR01qUHBJQ3EwRU9wY1d2VGVrZWNELWptWldRSXdNUFRhYjZYTlEtbEhUU0JJYmU2Mm01ZHlvVHROVDltdk1jdm8xQmJaOXU5RFNyNFpDSEpZZEg1Nl96c01JS2huaE9rMkkyaU9Tb3dUTEJEQW1STG1mU0drSDJaNW1MYUN5Yl9R?oc=5",
-   "tarih": "2026-11-22T11:30:00+00:00",
-   "tur": "haber"
   }
  ]
 }
