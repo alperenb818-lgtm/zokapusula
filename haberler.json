@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-07T04:37:42.486846+00:00",
+ "guncellendi": "2026-12-07T07:58:41.910895+00:00",
  "haberler": [
   {
    "baliklar": [
@@ -114,20 +114,6 @@
    "kaynak": "Haber Kenti",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNazNoMlhHeC0tVWFLSE5wMkZCVDllaWcyN0pSUjQweU8xSmVJMEktLWlxakNFM0dpd3FoZHljSVRjcEFzNzhFTFhNU3hyN2NvLU13VUFSOVprRUx1R3liMnlrX1ZJTnprQTFEUTFqUFdPRFR6QkhFM0ZMN0tobUY2SmRsZlAyQ2JzUWdz?oc=5",
    "tarih": "2026-12-06T08:00:52+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Bursa kıyıları",
-   "bolge": "Marmara",
-   "lat": 40.4,
-   "lon": 28.9,
-   "baslik": "Fırtına sona erdi, palamut bolluğu başladı",
-   "kaynak": "Bursada Bugün",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZi1XeUtsM0hzbExkV193OWRDNmRBRnpqT0ozd0RqRHFRVTRpQkhFZ1FWZG4ybDkyb3B5bmMxT0xMTlJXMHlYXzhINFdrWUtIT3hFcW9GQ3hKYzZESklBeTdxcFpUMHE5S1ZWeURQWDVTblIzd2F4VmpkMmJNbENxTGZ1ZjVwT0dyc0ZyTjBPdDhYd0ZHaUHSAZYBQVVfeXFMUGYtV3lLbDNIc2xMZFdfdzlkQzZkQUZ6ak9KM3dEakRxUVU0aUJIRWdRVmRuMmw5Mm9weW5jMU9MTE5SVzB5WF84SDRXa1lLSE94RXFvRkN4SmM2REpJQXk3cXBaVDBxOUtWVnlEUFg1U25SM3dheFZqZDJiTWxDcUxmdWY1cE9HcnNGck4wT3Q4WHdGR2lB?oc=5",
-   "tarih": "2026-12-06T07:51:37+00:00",
    "tur": "haber"
   },
   {
@@ -377,6 +363,20 @@
   },
   {
    "baliklar": [
+    "Hamsi"
+   ],
+   "yer": "Zonguldak",
+   "bolge": "Karadeniz",
+   "lat": 41.46,
+   "lon": 31.79,
+   "baslik": "Zonguldak'ta hamsi kilosu 350 lira, ilgi yoğun | Yerel Haberler",
+   "kaynak": "GZT",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdm0yN24yRU9RRTRmTk9fZ0d5SkFmemN0ZUdlSlUxbU1OYnJCQzJCazZGTlgxYzVsamNKY3FYa1R0RGFIZ2pablFDbjNPbURaQmx0dTNZZkxrdUltbllLNnc5OHVHYmpCc29CMDU1YzROak9kNm9oX2RHX3h1X0VRYWFFYUxtQQ?oc=5",
+   "tarih": "2026-11-30T14:03:53+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
     "Palamut"
    ],
    "yer": "Trabzon",
@@ -445,20 +445,6 @@
    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeUNHc2Q2cERuNTVrX2xHWmpWVkdkcVFreWNya3F5cmdQTzlDRGFDLWo5cWhSOEZXNTEzTVJfRXJwX2pWZk5oZEoxakdydFBqSWRLZjVhdVgxREx5VlhwMFU4UVF5dVVYQWkwblZYYXpsMzZZbFpQZkExancwSHNYSHJKd1VoVGkydTBTX3lsdXJhbVRfVDhYdlA0ck1MR2NVZFdiQ1dBTGpCcEhNY0pYY2ZzM0ZsNkVRM2h1MHFB?oc=5",
    "tarih": "2026-11-23T08:00:00+00:00",
    "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Levrek"
-   ],
-   "yer": "Değirmendere",
-   "bolge": "Marmara",
-   "lat": 40.72,
-   "lon": 29.78,
-   "baslik": "DEĞİRMENDERE AÇIKLARINDA DEV LEVREK AVI | Gölcük Haberleri | Son Dakika Kocaeli Haber",
-   "kaynak": "yenigolcuk.com",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYUswaGcyZFlpcnJsN0Z0amJjdzlnSEJ0SE5FQm1XR0xBM2JvYlNQZFpwM245d2duLTB2TS1vV3pXNjA1cGVYME5FSmgzQW5EcVR1Y1FEOFJVS1NDa296MndwR3ZGTE50X3AwQTZLQnZwS3IwMFA0SmpSNWRYSFppYnBReDlLWUY3RGJF?oc=5",
-   "tarih": "2026-11-23T06:07:41+00:00",
-   "tur": "av"
   }
  ]
 }
