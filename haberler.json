@@ -1,19 +1,19 @@
 {
- "guncellendi": "2026-12-06T22:06:01.227417+00:00",
+ "guncellendi": "2026-12-07T01:42:06.846308+00:00",
  "haberler": [
   {
    "baliklar": [
-    "İstavrit"
+    "Hamsi"
    ],
-   "yer": "İstanbul",
-   "bolge": "Marmara",
+   "yer": "Rize",
+   "bolge": "Karadeniz",
    "lat": 41.03,
-   "lon": 29.0,
-   "baslik": "İstavrit bolluğu fiyatları düşürdü! İstanbul'da 4 kilosu 200 TL'ye satılıyor",
-   "kaynak": "Şok Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaHN6WTJPc1pZMFpuM1lyYUdac0FjTl9CakFGZkQ4YmdscS1xeFJtNmRqSTl4NTM3Rkd3NUZDRHNKdzBMUi0xdXlUUENWdlAwZUZBNmI2NGRRZ0Jta3lMM1V1Sy15ZjFtWDNmYWdVUHQzZ3VCNlVQMTVIOWtJeU1faWtuZ092T19tWHMtOVRnaHZLU2dGRlZMU3VoYTY5WWwwTzg4TFZKMDBRUDRkUzZ1WEVuSzk4TE5vcWo0?oc=5",
-   "tarih": "2026-12-06T16:57:07+00:00",
-   "tur": "piyasa"
+   "lon": 40.52,
+   "baslik": "Sultangazi’de 9. Hamsi Festivali’nde Rize kültürü tanıtıldı",
+   "kaynak": "Saray Medya",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOXFDMFZCdGktdTJkTGhzZTR5Qmh6YnpKSk5yYi1remsydXZ4ckJIOXh5RG5pX0xTRlhBVG5BU3pMOWh4V3g5cUZidkh0cDJWbVBIOElNX3I1T0FiVmVYeVZ1NndtX28xUlVsejZ5WGlqZlhqd18za3JpTnI3a2JITnZlSU5NRzdKb09yZEtZckE2Wlc1TjNSdzBTQ0pDMnRM?oc=5",
+   "tarih": "2026-12-06T23:27:00+00:00",
+   "tur": "haber"
   },
   {
    "baliklar": [
@@ -86,6 +86,20 @@
    "kaynak": "Aksiyon.com.TR",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTG43TVktbW9Ecy1mY1R4dWlIUm8tNUd4UzRHWWV2SkVyT3l1STZ2Mk1tSnRVcFBTeWhMblNEX25zRURjdGlVZ3NSOFFsYV85QzJnRW4wZkdmd09saVhoaVQzYnQwTHBDN0hoaDI5cHRpcU00N0F6aERsdHI0N1FENEdwYktZdlFlbm9JWnpsclBETE0xSjVOeGc5Umlod9IBngFBVV95cUxOTG43TVktbW9Ecy1mY1R4dWlIUm8tNUd4UzRHWWV2SkVyT3l1STZ2Mk1tSnRVcFBTeWhMblNEX25zRURjdGlVZ3NSOFFsYV85QzJnRW4wZkdmd09saVhoaVQzYnQwTHBDN0hoaDI5cHRpcU00N0F6aERsdHI0N1FENEdwYktZdlFlbm9JWnpsclBETE0xSjVOeGc5Umlodw?oc=5",
    "tarih": "2026-12-06T08:49:43+00:00",
+   "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "İstavrit"
+   ],
+   "yer": "İstanbul",
+   "bolge": "Marmara",
+   "lat": 41.03,
+   "lon": 29.0,
+   "baslik": "İstanbul Beylikdüzü'nde İstavritin Kilosu 50 TL'ye Geriledi",
+   "kaynak": "Mersin Haber",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaEc1ZE4yZWFCTzV3Wm9XQXItRVZQZXZSRnM5SjZsVXVKb0V5aWU4U3BQTnFQQzdLRHR0WWV6c0NTb3VMejhuQ2NtRmdEZVV6SjFKSThwWnV1aUpJYTgtNmJuc0gyWXFsdzhQdXlKSkUtQkROX2FLVGhiTHM4WUhNb0hySGRrWDFVOUFTRjVfTWlKdmd6NjYwYmZUOHpBTzjSAVdBVV95cUxPXzBSN1hnbWRNVUVQM2xOMkI4RU1HT2Z6ZlpYbEpnME1lVEhiWWFVYVZxYWQyNlhKZWlYMWNHN2FncHlpdTJRbTZ2bUg1RVJHcENEU0F2cGc?oc=5",
+   "tarih": "2026-12-06T08:23:00+00:00",
    "tur": "piyasa"
   },
   {
@@ -349,20 +363,6 @@
   },
   {
    "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Zonguldak",
-   "bolge": "Karadeniz",
-   "lat": 41.46,
-   "lon": 31.79,
-   "baslik": "Zonguldak'ta hamsi kilosu 350 lira, ilgi yoğun | Yerel Haberler",
-   "kaynak": "GZT",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdm0yN24yRU9RRTRmTk9fZ0d5SkFmemN0ZUdlSlUxbU1OYnJCQzJCazZGTlgxYzVsamNKY3FYa1R0RGFIZ2pablFDbjNPbURaQmx0dTNZZkxrdUltbllLNnc5OHVHYmpCc29CMDU1YzROak9kNm9oX2RHX3h1X0VRYWFFYUxtQQ?oc=5",
-   "tarih": "2026-11-30T14:03:53+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
     "Palamut"
    ],
    "yer": "Trabzon",
@@ -377,20 +377,6 @@
   },
   {
    "baliklar": [
-    "Palamut"
-   ],
-   "yer": "Kastamonu kıyıları",
-   "bolge": "Karadeniz",
-   "lat": 41.98,
-   "lon": 33.76,
-   "baslik": "Kastamonu'da Palamut Bereketi",
-   "kaynak": "Kastamonu Gündem Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVGlfd1Z2LUJHekVSR21pVzFBdGNXMUU4Y3p6bXptWkh1S281Z3NONmdOSTYwMlN1dy1qc0FqaVF5UlN3UDRYTjNsajJVVG0zT19iOHlBVHctdFFWZUwtSy1uLVhqdktYbFl1LWpySU4yTFVDMzI3dlhjYjVjTllJRlowONIBiAFBVV95cUxOMHdCYnZIbV8yaWl6VU9jSzdmM0o1QUZYZjBRdm9JZHVaTFFza1ltTm8zRjZuWEZRdm1RZ09KZHhERnY5eFdDVzM4VnZkTThNOG1ia2JBZWFkWVU1U0ttOEJ6T1ZnU05abDdnNm5MMVZpSkhXc1FVQ3NOcnJ0c21IbklkeEtWdnF3?oc=5",
-   "tarih": "2026-11-28T09:47:44+00:00",
-   "tur": "haber"
-  },
-  {
-   "baliklar": [
     "Palamut",
     "Hamsi"
    ],
@@ -401,7 +387,7 @@
    "baslik": "Karadeniz'de palamut bolluğu hamsiyi azalttı, Sinop'ta kilosu 250 liradan satılıyor",
    "kaynak": "Son Dakika",
    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWnkzMXRHSWFscWUyV2NQZXRSOXUwZUppS3FobVAwcWVVNTdTdjViNDBrdnhoa0hrT2o2SklMNW5FUndLWjZWYk90WlpvRGZ5d1ZmTXVadE5HX2NyUF80V284dktLbUJ5SlVOc3A4Ri1fd2lJYno5Q0F5SnZXQTYyMnlFUllreWYxOFlHZTNCMEFLVm94TnhScXdVOXBTMXpV0gGcAUFVX3lxTE1DajVvWUlwbTIzYWNfS0w0ZjlqWjlHMlRMMTg5dk1GNkQ0bTBvV3hyeVZsQ1BPN3l4UVAwVnY2aHFoOXBCQl96dHVVVnNoZ3BfdjM0c0hhMW1JSnQtay1ISHVZcUp2VXhsdDJ4bVVxSEZJeTY3VmtiRlloc2N2SU11cDdGalY0b0tzN3cxamhucEZwd0dscWlGeHVVOQ?oc=5",
-   "tarih": "2026-11-27T13:15:05+00:00",
+   "tarih": "2026-11-27T08:00:00+00:00",
    "tur": "piyasa"
   },
   {
