@@ -1,6 +1,20 @@
 {
- "guncellendi": "2026-12-08T13:39:42.003594+00:00",
+ "guncellendi": "2026-12-08T16:28:03.418315+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "İstavrit"
+   ],
+   "yer": "Marmaris",
+   "bolge": "Akdeniz",
+   "lat": 36.85,
+   "lon": 28.27,
+   "baslik": "Balık Tezgahlarında İstavrit Bolluğu Fiyatları Düşürdü",
+   "kaynak": "Marmaris Yeni Sayfa",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOEk2SkFIODVJMUVtN1BhN1dWNkItS1ctNGMwdVBLUm5kd01FSWN6YlM1X1AzeFMtamNLVi1vTkx3cUJJeUFPeThmc1hQTThyNWtRNGhUZlQ0cnp2Zk5XcXZSU1FxalFaSFh2WVhiNnFXYkNCWFN2TVJjWjlicmFlVEQwNzBOc2hSNlhvMmxKTzA1Vkg2Q3AwdFhabFlma0RHakxlYnFfbi1jUQ?oc=5",
+   "tarih": "2026-12-08T09:20:00+00:00",
+   "tur": "piyasa"
+  },
   {
    "baliklar": [
     "Palamut"
@@ -158,6 +172,20 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOd09oM3M2cl9aVHZYQWtMOHlxb1R6VklDVzNpV1g5TmJaak1UaFRqOExKVThFckJuTm85Q2ZXN1ptbTktc1oyaTBwLTE2T0k4eDZzY2FGRmFmNFUtOG9FTUNNS3p2eWpRd01hNVJDSEdNMjEzRk9jOUxpUUlIRWh4YUJYUFByN3NtN0VvVDlOQUNyampH?oc=5",
    "tarih": "2026-12-05T11:49:00+00:00",
    "tur": "piyasa"
+  },
+  {
+   "baliklar": [
+    "Hamsi"
+   ],
+   "yer": "Samsun",
+   "bolge": "Karadeniz",
+   "lat": 41.3,
+   "lon": 36.33,
+   "baslik": "Samsun'da hamsi bu sezon geçen yıl kadar ucuz olmayacak | Türkiye Ekonomisi Haberleri",
+   "kaynak": "Yeni Şafak",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQXBPWVpMcWczNXdyX1I0VjRQUm1WRDM5SUcxcTZRNUpqUFZ3Q3NLT2k2OEs5c1VrdElpVGh1QjFYYVlkZERBOXpoeDlsMjJvYXhKR2tGODRhYXhOTnZ0UVVEaTJLVUZTTUdnWjd4TXd1c1YzUldHRGhEbmhvVXM5Z3B5Nm5pWWlQMmlBdTNGT1pkaUxUXzZtVmdzQXI?oc=5",
+   "tarih": "2026-12-05T10:49:40+00:00",
+   "tur": "haber"
   },
   {
    "baliklar": [
