@@ -1,20 +1,6 @@
 {
- "guncellendi": "2026-12-08T01:41:23.338807+00:00",
+ "guncellendi": "2026-12-08T04:28:09.407142+00:00",
  "haberler": [
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Rize",
-   "bolge": "Karadeniz",
-   "lat": 41.03,
-   "lon": 40.52,
-   "baslik": "Sultangazi’de 9. Hamsi Festivali’nde Rize kültürü tanıtıldı",
-   "kaynak": "Saray Medya",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOXFDMFZCdGktdTJkTGhzZTR5Qmh6YnpKSk5yYi1remsydXZ4ckJIOXh5RG5pX0xTRlhBVG5BU3pMOWh4V3g5cUZidkh0cDJWbVBIOElNX3I1T0FiVmVYeVZ1NndtX28xUlVsejZ5WGlqZlhqd18za3JpTnI3a2JITnZlSU5NRzdKb09yZEtZckE2Wlc1TjNSdzBTQ0pDMnRM?oc=5",
-   "tarih": "2026-12-06T23:27:00+00:00",
-   "tur": "haber"
-  },
   {
    "baliklar": [
     "Palamut"
@@ -110,10 +96,10 @@
    "bolge": "Marmara",
    "lat": 41.03,
    "lon": 29.0,
-   "baslik": "İstanbul Beylikdüzü'nde İstavritin Kilosu 50 TL'ye Geriledi",
-   "kaynak": "Mersin Haber",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaEc1ZE4yZWFCTzV3Wm9XQXItRVZQZXZSRnM5SjZsVXVKb0V5aWU4U3BQTnFQQzdLRHR0WWV6c0NTb3VMejhuQ2NtRmdEZVV6SjFKSThwWnV1aUpJYTgtNmJuc0gyWXFsdzhQdXlKSkUtQkROX2FLVGhiTHM4WUhNb0hySGRrWDFVOUFTRjVfTWlKdmd6NjYwYmZUOHpBTzjSAVdBVV95cUxPXzBSN1hnbWRNVUVQM2xOMkI4RU1HT2Z6ZlpYbEpnME1lVEhiWWFVYVZxYWQyNlhKZWlYMWNHN2FncHlpdTJRbTZ2bUg1RVJHcENEU0F2cGc?oc=5",
-   "tarih": "2026-12-06T08:23:00+00:00",
+   "baslik": "Balık tezgâhlarında istavrit bereketi: Kilosu 50 TL’ye düştü",
+   "kaynak": "İstanbul Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWEF6WGxheVo0NUVVSHFMenBEeDM4eTZWNXU3SDRmTFBiOU11a0JLMDRqalZrMEpVWFJPTTRBR2dDemE2Q2pxelU4VEU2M0tvSFhaUXNLRng5SXozaW1WSHFYYTMzSmJGczJCZHVuM3hRQkdPMmdkeWhzZWVWUVpqX0xobE5HR2F3YVNCUXNtUHNkT3lkRzhDbm5R?oc=5",
+   "tarih": "2026-12-06T08:29:00+00:00",
    "tur": "piyasa"
   },
   {
@@ -201,20 +187,6 @@
    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUlpZWnpNWmMtLWhScHlENDJieU00Z0hqZ1c0Y1FZTDQ4R2RsNzZLOUNLSmRPVFRBVnpBcWJZd1VodDJ0MHdDVTNFeGpvN2tTLXBacE9sMFdCaWxONnpqUERWcDl3ci11dUpzYmlhXzc3YkVNd2JRSUlFRGkwN3hzeUVGRkdYVkVneDZOQTdvX0pKUzFMdkVsUDJNcGJtTHNjanBCbzEzV2XSAVdBVV95cUxNU3J4bU5iQjFGVXhabW1xU3lYMEpPMUFpN0czRXdsMC1iYVBRR2hDX1ZsWVdQTHkwXzlmbklOOHFxZGZ2SGZpakdNWkwwdl9YY1BBYWhZa1U?oc=5",
    "tarih": "2026-12-05T10:15:00+00:00",
    "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Hamsi"
-   ],
-   "yer": "Bursa kıyıları",
-   "bolge": "Marmara",
-   "lat": 40.4,
-   "lon": 28.9,
-   "baslik": "Balıkçılar hamsilere ulaşamıyor!",
-   "kaynak": "Bursada Bugün",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOU1pPSll0MzhlSTJ5Uy1xWllsRWtVclZ5NlFOR3FzbDZvbUQ2ZmJnZW1BSVFDRFlGM21xWnlqV2liR2haSzFidXlUWEpiUmZUYjBoNlRIdDcwU1NIaFJrZmlnTjVuNnNBdXdGN2o0cXdQVExOU2F2YzhOSjJrY2hmZnUzQkNtTkNN0gGIAUFVX3lxTE5TWk9KWXQzOGVJMnlTLXFaWWxFa1VyVnk2UU5HcXNsNm9tRDZmYmdlbUFJUUNEWUYzbXFaeWpXaWJHaFpLMWJ1eVRYSmJSZlRiMGg2VEh0NzBTU0hoUmtmaWdONW42c0F1d0Y3ajRxd1BUTE5TYXZjOE5KMmtjaGZmdTNCQ21OQ00?oc=5",
-   "tarih": "2026-12-04T11:58:11+00:00",
-   "tur": "haber"
   },
   {
    "baliklar": [
@@ -329,36 +301,6 @@
    "kaynak": "İşçi Haber",
    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOVngyRWhuN25TS0lBQkdKMGtMajE3ZVQ4VmJ6NVd6M1FJMFRiYWZFbnFUY3JOWFhGX2stQkZvQ2kzRXNZblM0aGUydjA4S2x3Y1lxLXE1ZzhKMTFNaE5pTWZGei1uaFF5YVhtUGVndGZoMFlrdjI5Nl9QY1BuTklpZjdNNFJHejVWOXJVOU00cjlja0RWRlpHWDNvMzRqRzZLY1gzWVV6dGNYMjVhdjRBNGtLMElHNnhXallpUG84ZV9KbFpTTGtMTXBLR1U5cnM?oc=5",
    "tarih": "2026-12-02T09:16:00+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Palamut",
-    "Hamsi"
-   ],
-   "yer": "Trabzon",
-   "bolge": "Karadeniz",
-   "lat": 41.0,
-   "lon": 39.72,
-   "baslik": "Trabzon'da balık tezgahlarındaki çeşitlilik sevindiriyor Avı azalsa da palamut tahtını koruyor, hamsi 400 TL'den satılıyor",
-   "kaynak": "Habertürk",
-   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSTN1cHZDdUVmdHgxdnRKZ1pLOFhHR3JqNWpkc19DOUpCb3RaeGtOMDR0ZGNNWkNQWGI0QlJlNkJqOWpaRkZMemc2VTZia256WEpzenZqYmFKZ0NpQWl4U1lSb09qa21xNGZFVzAxdFU0bllNLXc5MUoydVZDOTRFNHZHZE9NU3BMcnVkX195U0xyTEpOeVhBOF8zaThpSEpEWlphQWdQeFN3TWp0MFlNN1FGc0ZkWFpGVWNJc045aUlocmJ6Mi1mNUY1Q2xBU3E0WjFUb29DMjl4bWpscTdETFlUNmc?oc=5",
-   "tarih": "2026-12-02T09:01:00+00:00",
-   "tur": "piyasa"
-  },
-  {
-   "baliklar": [
-    "Palamut",
-    "Hamsi"
-   ],
-   "yer": "Samsun",
-   "bolge": "Karadeniz",
-   "lat": 41.3,
-   "lon": 36.33,
-   "baslik": "Samsun'da balık fiyatları: Palamut azaldı, hamsi 300 TL oldu",
-   "kaynak": "Gerçek Taraf",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTlNCdmZ6Nm9acUZPMHIzME5qS0RITXk0dUdIWWVRalFGXzJFV2R6NzdZX0x2RnJtX0h3bUtWeGxUMmFnTy1wcXItbWo0M0FGQ1VXLU9nTS1LVi1lSDktNElmV3IzZ3hyeGpiMlBzME1KcnNTdHctZGhleGxSQ2s1MVltTEJTbXVUSUt3S2RNM3hFN0E?oc=5",
-   "tarih": "2026-11-30T14:59:01+00:00",
    "tur": "piyasa"
   },
   {
