@@ -1,4 +1,47 @@
 {
- "guncellendi": "2026-12-09T09:04:42.740341+00:00",
- "haberler": []
+ "guncellendi": "2026-12-09T09:10:33.966057+00:00",
+ "haberler": [
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Bandırma",
+   "bolge": "Marmara",
+   "lat": 40.35,
+   "lon": 27.97,
+   "baslik": "Bandırma’da denizin sakinleşmesiyle palamut avı hız kazandı",
+   "kaynak": "dikGAZETE.com",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeUFIcnRVanliMEJyNFRpb0s3TTk5YjN6bUVhb19rVXVZckZhUkpHUEtUWTg2bVNOSDRFZm10SDQ3NTYtLUZoRDdKYW0xVU84NGNqSi1NbElrTGVtNmpDZy1UMzJ0YnhBbXBvWm8zQ3VLclNnQzVEaER1WUlDeGxoYzJldlluRWlsb2lxQTdUMlpjT3NIMjZUX2ZGWGVmbzFsNjlqT05Zaw?oc=5",
+   "tarih": "2026-12-06T07:50:36+00:00",
+   "tur": "av"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Marmara Denizi",
+   "bolge": "Marmara",
+   "lat": 40.7,
+   "lon": 28.2,
+   "baslik": "Marmara’da palamut bolluğu; poyraz sonrası 20 bin çift palamutla döndüler",
+   "kaynak": "yenierdekgazetesi.com",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbV9zMWlxaVU2T0NzNGl1YzlEMUtaU0hLQVFyRk5nMHNBQXAtb2lMRFJNMUI3aVV1VEJQWkRPdlpncmxTSVhGNk1rYXhRVVozWklOSU51RTZoRDlXa19LYXU5ekRjWHlDVmhNdWQtTTRpVGJ0VTlydTh6NkVrZldSSDhwOHJ4VnhGbkxVR3ZFN0dTejAtYjRCZnlfZElRd1RCd3hSM2cwT1A2bXZxMzlMN1c2b9IBuAFBVV95cUxQT005ZmRGMjVpOU55ZjhKYkNSSGpxbHNOa3ljOUo2WUIwcF93NkdVcFowY1dKb1VOMFRxdzZseW1USzZTMWU3LVVoZmJCUy0xMFdSazd3NkMtWjFaUm9yQmdXM0VTcVVmV09hY1ZlYmhPaW9sMm9GV3BGazJabF83XzhaQ2hBbDE3c2lDUlNZc05lcWdzSG9kY2tWT2k0M0diOTdBTTV1Zkh0OE9mX2VjSUJmbEgtVi16?oc=5",
+   "tarih": "2026-12-05T10:31:37+00:00",
+   "tur": "av"
+  },
+  {
+   "baliklar": [
+    "Palamut"
+   ],
+   "yer": "Marmara Denizi",
+   "bolge": "Marmara",
+   "lat": 40.7,
+   "lon": 28.2,
+   "baslik": "Marmara'da palamut avı bereketi başladı, fiyatlar 150 liraya düştü",
+   "kaynak": "Haber TR",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcTFhVURNLVplZUh1SHJvMTFURC05SXpOTlJBWGx4QzZELXcwN2N4NnNlQXFOaUpJR0NJMTRXMW5sWWlTTlBWR1FJRDl5R296Y0xWMzUyM1FXU0k1STFqeUk3NHY5NEJKLVExTkN0dFpxazd1STh4djkzN1hieG80WGRsY1ZyMzQzbjRKc0h3?oc=5",
+   "tarih": "2026-12-05T08:03:21+00:00",
+   "tur": "av"
+  }
+ ]
 }
