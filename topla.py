@@ -32,7 +32,7 @@ YERLER = {
  "erdek": ("Erdek", "Marmara", 40.40, 27.79), "bandırma": ("Bandırma", "Marmara", 40.35, 27.97),
  "tekirdağ": ("Tekirdağ", "Marmara", 40.97, 27.51), "şarköy": ("Şarköy", "Marmara", 40.61, 27.11),
  "gelibolu": ("Gelibolu", "Marmara", 40.41, 26.67), "çanakkale": ("Çanakkale", "Marmara", 40.15, 26.40),
- "enez": ("Enez", "Ege", 40.72, 26.08), "iğneada": ("İğneada", "Karadeniz", 41.88, 27.99),
+ "marmara": ("Marmara Denizi", "Marmara", 40.70, 28.20), "enez": ("Enez", "Ege", 40.72, 26.08), "iğneada": ("İğneada", "Karadeniz", 41.88, 27.99),
  "karasu": ("Karasu", "Karadeniz", 41.10, 30.69), "akçakoca": ("Akçakoca", "Karadeniz", 41.09, 31.12),
  "ereğli": ("Ereğli", "Karadeniz", 41.28, 31.42), "zonguldak": ("Zonguldak", "Karadeniz", 41.46, 31.79),
  "amasra": ("Amasra", "Karadeniz", 41.75, 32.39), "bartın": ("Bartın", "Karadeniz", 41.68, 32.25),
@@ -68,7 +68,7 @@ BOLLUK = ["bolluğu", "bereketi", "bereketli", "bolluk", "bol çıkıyor", "bol 
 AV_DESEN = r"\b(dev|iri|rekor)\b.*\bav[ıi]\b"
 GENEL_HABER = ["bekliyor", "düşürdü", "azal", "yerine", "yenir", "gönderildi", "istilacı", "festival", "ikram", "sofra", "porsiyon", "umut", "ne zaman", "tarih verildi", "unutun", "gözlüyor", "iptal", "tarif"]
 OLUMSUZ = ["yasak", "ceza", "kaçak", "zehir", "ölü balık", "boğuldu", "denize düştü", "kayboldu", "ithal",
-           "hasret", "cinayet", "kaza", "öldü", "mahkeme", "denetim", "kota", "bekliyor", "malatya", "darende", "tarif", "yemeği", "nasıl pişirilir"]
+           "hasret", "cinayet", "kazası", "kazada", "öldü", "mahkeme", "denetim", "kota", "bekliyor", "malatya", "darende", "tarif", "yemeği", "nasıl pişirilir"]
 
 def kucuk(s):
     return s.replace("İ", "i").replace("I", "ı").lower()
@@ -107,7 +107,7 @@ def main():
                 anahtar = kucuk(re.sub(r"\s+-\s+[^-]+$", "", baslik))[:80]
                 if anahtar in gorulen: continue
                 gorulen.add(anahtar)
-                k = kucuk(baslik)
+                k = kucuk(re.sub(r"\s+-\s+[^-]+$", "", baslik))
                 if any(o in k for o in OLUMSUZ): continue
                 baliklar = []
                 for _, _, ad in bul(baslik, {a: ad for ad, l in BALIKLAR.items() for a in l}):
