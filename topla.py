@@ -56,12 +56,17 @@ YERLER = {
  "mersin": ("Mersin", "Akdeniz", 36.80, 34.63), "karataş": ("Karataş", "Akdeniz", 36.57, 35.38),
  "iskenderun": ("İskenderun", "Akdeniz", 36.59, 36.17), "samandağ": ("Samandağ", "Akdeniz", 36.08, 35.93),
 }
-SORGULAR = ["{b} avı", "{b} yakalandı", "{b} oltaya", "{b} bolluğu"]
+SORGULAR = ["{b} avı", "{b} yakalandı", "{b} oltaya", "{b} yakaladı"]
 ARA_BALIK = ["lüfer", "palamut", "istavrit", "hamsi", "mezgit", "levrek", "çipura", "kalamar", "sarıgöz",
              "kefal", "barbunya", "orkinos", "akya", "zargana", "karagöz", "kalkan balığı"]
 GENEL = ["amatör balıkçı oltaya", "kıyıdan oltayla yakaladı", "olta balıkçıları akın etti", "dev balık yakaladı olta"]
 PIYASA = [" tl", "fiyat", "tezgah", "tezgâh", "kilosu", "lira", "pazar"]
-AV = ["avı", "olta", "yakaladı", "yakalandı", "amatör", "kıyıdan", "iskele", "vurdu", "akın", "rastgele", "tuttu", "avladı"]
+# sadece "şurada şu balık yakalandı" türü gerçek av haberleri tutulur; fiyat, festival, genel haber atılır
+AV = ["olta", "yakaladı", "yakalandı", "amatör", "kıyıdan", "iskele", "avladı", "avlandı", "akın et", "rastgele", "tuttu", "balıkçıdan", "ağlara takıldı",
+      "avı hız", "avı başladı", "avı başlad", "bereketi başladı", "sürüler", "sürüsü", "dev "]
+BOLLUK = ["bolluğu", "bereketi", "bereketli", "bolluk", "bol çıkıyor", "bol çıktı"]
+AV_DESEN = r"\b(dev|iri|rekor)\b.*\bav[ıi]\b"
+GENEL_HABER = ["bekliyor", "düşürdü", "azal", "yerine", "yenir", "gönderildi", "istilacı", "festival", "ikram", "sofra", "porsiyon", "umut", "ne zaman", "tarih verildi", "unutun", "gözlüyor", "iptal", "tarif"]
 OLUMSUZ = ["yasak", "ceza", "kaçak", "zehir", "ölü balık", "boğuldu", "denize düştü", "kayboldu", "ithal",
            "hasret", "cinayet", "kaza", "öldü", "mahkeme", "denetim", "kota", "bekliyor", "malatya", "darende", "tarif", "yemeği", "nasıl pişirilir"]
 
@@ -115,7 +120,11 @@ def main():
                 try: t = parsedate_to_datetime(tarih)
                 except Exception: continue
                 if (simdi - t).days > 14: continue
-                tur = "piyasa" if any(p in k for p in PIYASA) and not any(a in k for a in ["olta","amatör","kıyıdan","yakaladı"]) else "av" if any(a in k for a in AV) else ("piyasa" if any(p in k for p in PIYASA) else "haber")
+                if any(g in k for g in GENEL_HABER): continue
+                av = any(a in k for a in AV) or re.search(AV_DESEN, k)
+                if any(p in k for p in PIYASA) and not av: continue   # fiyat haberi
+                if not (av or any(b in k for b in BOLLUK)): continue
+                tur = "av"
                 ad, bolge, la, lo = yerler[0][2]
                 temiz = re.sub(r"\s+-\s+[^-]+$", "", baslik).strip()
                 kayitlar.append({"baliklar": baliklar, "yer": ad, "bolge": bolge, "lat": la, "lon": lo,

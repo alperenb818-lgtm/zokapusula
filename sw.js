@@ -1,5 +1,5 @@
 // ZokaPusula service worker: önce internet, yoksa önbellek
-const SURUM='zp-v4';
+const SURUM='zp-v5';
 const DOSYALAR=['./','./index.html','./takim-ornek.html','./logo.svg','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SURUM).then(c=>c.addAll(DOSYALAR.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=SURUM).map(x=>caches.delete(x)))));self.clients.claim()});

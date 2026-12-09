@@ -107,6 +107,7 @@ label{font-size:12px;color:var(--soluk)}
 @keyframes cik{from{transform:translateY(40px);opacity:0}}
 .tutamac{width:40px;height:5px;border-radius:3px;background:#ffffff30;margin:0 auto 14px}
 .perde h2{font-size:20px;margin-bottom:4px}
+.neden{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 2px}.neden span{font-size:11px;padding:2px 7px;border-radius:8px;background:#ffffff0d;color:var(--soluk)}.neden .iyi{color:var(--yesil);background:#3FD08A18}.neden .orta{color:#F2B544;background:#F2B54418}.neden .kotu{color:#F2705F;background:#F2705F18}
 .haber{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--cizgi)}.haber:last-child{border:0}
 .haber .b-ik{width:44px;height:44px}
 .kaynak{font-size:10px;padding:2px 7px;border-radius:6px;background:#4FB3E81f;color:var(--mavi);margin-left:4px}
@@ -159,7 +160,7 @@ label{font-size:12px;color:var(--soluk)}
   <div class="kart"><div class="satir"><div>Yedek al<small>Av günlüğü, testler ve ayarlar dosyaya</small></div><button class="ikon-btn" onclick="yedekAl()">İndir</button></div>
    <div class="satir" style="margin-top:10px"><div>Yedekten yükle<small>Telefon değişince veya uygulamayı silince</small></div><button class="ikon-btn" onclick="$('yedekDosya').click()">Yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" style="display:none" onchange="yedekYukle(this)"></div></div>
   <div class="kart"><div class="satir"><div>Verileri sıfırla<small>Av günlüğü ve ayarlar silinir</small></div><button class="ikon-btn" onclick="if(confirm('Tüm kayıtlar silinsin mi?')){localStorage.clear();location.reload()}">Sıfırla</button></div></div>
-  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.6</p>
+  <p style="text-align:center;color:var(--soluk);font-size:12px;margin-top:8px">ZokaPusula 0.7</p>
  </section>
 </div>
 
@@ -372,19 +373,25 @@ function balikOran(b,ay,sst,gunPuan,sekil,pencere){
 }
 // ---- gerçek av haberleri (haberler.json, GitHub Actions 3 saatte bir günceller) ----
 let HABERLER=[], haberZaman=null;
-async function haberYukle(){try{const r=await fetch('haberler.json?t='+Date.now());const j=await r.json();HABERLER=j.haberler||[];haberZaman=j.guncellendi}catch(e){}}
+async function haberYukle(){try{const r=await fetch('haberler.json?t='+Date.now());const j=await r.json();HABERLER=(j.haberler||[]).filter(h=>h.tur=='av');haberZaman=j.guncellendi}catch(e){}}
 const gunOnce=t=>Math.floor((Date.now()-new Date(t))/864e5);
 function yakinHaber(la,lo,r=60,gun=7){return HABERLER.filter(h=>gunOnce(h.tarih)<=gun&&km(la,lo,h.lat,h.lon)<=r)}
 function baliklar(bolge,ay,sst,gp,sekil=ayar.sekil,pen=null,konum=null){
  const yh=konum?yakinHaber(konum[0],konum[1]):[];
  return BALIKLAR.filter(b=>b[1].includes(bolge)).map(b=>{let oran=balikOran(b,ay,sst,gp,sekil,pen);
-  const h=yh.filter(x=>x.baliklar.includes(b[0]));
-  const ag=h.filter(x=>x.tur!='piyasa');
-  if(ag.length){oran=Math.min(95,Math.max(oran,20)+(ag.some(x=>x.tur=='av')?15:6)+Math.min(6,(ag.length-1)*2))}
-  else if(h.length)oran=Math.min(95,oran+2);
-  return {b,oran,haber:ag.length};
+  const ag=yh.filter(x=>x.baliklar.includes(b[0]));
+  if(ag.length&&oran>0)oran=Math.min(95,oran+10+Math.min(6,(ag.length-1)*2));
+  return {b,oran,haber:ag.length,neden:neden(b,ay,sst,gp,ag.length)};
  }).filter(x=>x.oran>=12).sort((a,c)=>c.oran-a.oran);
 }
+function neden(b,ay,sst,gp,hb){const l=[];
+ l.push(b[2].includes(ay)?['iyi','Tam sezonu']:['orta','Sezon başı/sonu']);
+ if(sst!=null){const mn=+b[7],mx=+b[8],t=Math.round(sst);
+  l.push(t>=mn&&t<=mx?['iyi',`Su ${t}° · sevdiği aralıkta (${mn}–${mx}°)`]:['kotu',`Su ${t}° · ${t<mn?'soğuk':'sıcak'} (sever: ${mn}–${mx}°)`])}
+ l.push(gp>=65?['iyi','Hava ve deniz uygun']:gp>=45?['orta','Hava ve deniz orta']:['kotu','Hava ve deniz zor']);
+ if(hb)l.push(['iyi',`Yakında ${hb} gerçek av haberi`]);
+ return l}
+const nedenHtml=x=>x.neden?`<div class="neden">${x.neden.map(([c,t])=>`<span class="${c}">${t}</span>`).join('')}</div>`:'';
 const zamanYazi={safak:'Şafakta · 05–09',aksam:'Gün batımında · 16–20',gece:'Gece · 20:00 sonrası',gun:'Gün boyu'};
 const km=(a,o,b,c)=>{const R=6371,d=x=>x*Math.PI/180,x=Math.sin(d(b-a)/2)**2+Math.cos(d(a))*Math.cos(d(b))*Math.sin(d(c-o)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const balikIkon=(o)=>`<div class="b-ik" style="color:${renkHex(o*1.1)}">${'<svg viewBox="0 0 64 64"><use href="#i-balik"/></svg>'}</div>`;
@@ -462,7 +469,7 @@ function bugunCiz(){
 
  <div class="kart"><div class="baslik"><h3>Ne alırsın?</h3><a onclick="git('harita')">Haritada gör</a></div>
   ${bl.length?bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}
-   <div class="b-orta"><b>${x.b[0]}</b>${x.haber?`<span class="kaynak" style="background:#3FD08A22;color:var(--yesil)">📰 ${x.haber} haber</span>`:''}<small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}<div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div>
+   <div class="b-orta"><b>${x.b[0]}</b><small>${zamanYazi[x.b[9]]}</small>${nedenHtml(x)}${takimHtml(x.b[0],1)}<div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div>
    <div class="yuzde" style="color:${renk(x.oran*1.1)}">%${x.oran}</div></div>`).join(''):'<small style="color:var(--soluk)">Bu ay bu bölgede belirgin bir balık yok.</small>'}</div>
 
  <div class="kart"><div class="baslik"><h3>Saatlik puan</h3><span style="font-size:12px;color:var(--soluk)">${ayYazi(af)}</span></div>${grafik(r.s)}
@@ -575,7 +582,7 @@ function yerDetay(k){
  <div class="izgara" style="margin-bottom:12px"><div class="kutu"><span>En iyi saat</span><b>${d.pen.gecti?'–':p2(d.pen.b)+':00'}</b></div>
   <div class="kutu"><span>Su</span><b>${d.sst!=null?Math.round(d.sst)+'°':'–'}</b></div><div class="kutu"><span>Rüzgâr</span><b>${ruzgar(d.rz)[0]} <small>${ruzgar(d.rz)[1]}</small></b></div></div>
  <div class="kart"><div class="baslik"><h3>Bugün balık oranları</h3><small style="color:var(--soluk);font-size:11px">Dokun → takım & yem</small></div>
- ${d.bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}<div class="b-orta"><b>${x.b[0]}</b>${x.haber?`<span class="kaynak" style="background:#3FD08A22;color:var(--yesil)">📰 ${x.haber} haber</span>`:''}<small>${zamanYazi[x.b[9]]}</small>${takimHtml(x.b[0],1)}
+ ${d.bl.slice(0,6).map(x=>`<div class="balik" onclick="balikDetay('${x.b[0]}')">${balikIkon(x.oran)}<div class="b-orta"><b>${x.b[0]}</b><small>${zamanYazi[x.b[9]]}</small>${nedenHtml(x)}${takimHtml(x.b[0],1)}
   <div class="cubuk"><i style="width:${x.oran}%;background:${renk(x.oran*1.1)}"></i></div></div><div class="yuzde" style="color:${renk(x.oran*1.1)}">%${x.oran}</div></div>`).join('')||'<small style="color:var(--soluk)">Belirgin balık yok</small>'}</div>
  ${(()=>{const h=yakinHaber(y[2],y[3],60,14);return h.length?`<div class="kart"><div class="baslik"><h3>Yakındaki av haberleri</h3></div>${h.slice(0,5).map(haberSatir).join('')}</div>`:''})()}
  <div style="display:flex;gap:8px"><button class="btn" onclick="yerAyarla(${k})">7 günlük tahmin</button>
@@ -629,11 +636,10 @@ function haberCiz(){
   return;
  }
  const dk=haberZaman?Math.round((Date.now()-new Date(haberZaman))/60000):null;
- $('haberUst').innerHTML=`<div class="bilgi">${ik('haber')}<div>Türkçe haber sitelerinden otomatik toplanan son 14 günün balık haberleri. Habere dokun → kaynağı aç.<br><small>${dk!=null?(dk<60?dk+' dk':Math.round(dk/60)+' saat')+' önce güncellendi':'yükleniyor…'}</small></div></div>
-  <div class="harita-ust">${[['hepsi','Hepsi'],['av','🎣 Av'],['piyasa','💰 Piyasa'],['yakin','📍 Yakınımda']].map(([k,a])=>`<button class="cip ${haberFiltre==k?'aktif':''}" onclick="haberFiltre='${k}';haberCiz()">${a}</button>`).join('')}</div>`;
+ $('haberUst').innerHTML=`<div class="bilgi">${ik('haber')}<div>Son 14 günde Türkiye kıyılarında oltayla ya da ağla yakalanan balıkların haberleri. Fiyat ve festival haberleri gösterilmez. Habere dokun → kaynağı aç.<br><small>${dk!=null?(dk<60?dk+' dk':Math.round(dk/60)+' saat')+' önce güncellendi':'yükleniyor…'}</small></div></div>
+  <div class="harita-ust">${[['hepsi','Hepsi'],['yakin','📍 Yakınımda']].map(([k,a])=>`<button class="cip ${haberFiltre==k?'aktif':''}" onclick="haberFiltre='${k}';haberCiz()">${a}</button>`).join('')}</div>`;
  let l=HABERLER;
- if(haberFiltre=='av'||haberFiltre=='piyasa')l=l.filter(h=>h.tur==haberFiltre);
- if(haberFiltre=='yakin'){const y=benKonum||[yer()[2],yer()[3]];l=l.map(h=>({...h,_d:km(y[0],y[1],h.lat,h.lon)})).filter(h=>h._d<=150).sort((a,b)=>a._d-b._d)}
+  if(haberFiltre=='yakin'){const y=benKonum||[yer()[2],yer()[3]];l=l.map(h=>({...h,_d:km(y[0],y[1],h.lat,h.lon)})).filter(h=>h._d<=150).sort((a,b)=>a._d-b._d)}
  $('haberListe').innerHTML=l.length?l.slice(0,60).map(haberSatir).join(''):'<div style="text-align:center;padding:20px;color:var(--soluk)">Bu filtrede haber yok.</div>';
 }
 async function yedekAl(){const v={uygulama:'ZokaPusula',surum:1,tarih:new Date().toISOString(),zp_ayar:localStorage.zp_ayar||'{}',zp_av:localStorage.zp_av||'[]',zp_test:localStorage.zp_test||'[]'};
