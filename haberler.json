@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-26T07:19:53.160690+00:00",
+ "guncellendi": "2026-12-26T09:53:48.553660+00:00",
  "haberler": [
   {
    "baliklar": [
@@ -59,16 +59,17 @@
   },
   {
    "baliklar": [
-    "Palamut"
+    "Palamut",
+    "Lüfer"
    ],
-   "yer": "Zonguldak",
-   "bolge": "Karadeniz",
-   "lat": 41.46,
-   "lon": 31.79,
-   "baslik": "Zonguldak’ta balıkçının yakaladığı palamutun üstünde esrarengiz rakamlar çıktı: \"Çipli olabilir yemeyeceğim\"",
-   "kaynak": "Mynet",
-   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOcTlMby0wSlFUSFg1LWNGbUl2UElvdzkyNFRrS0pLd2JUbDBnaC1XY0ZpRC1KeEZUQkNrTmZydmZKZVZGWW9NdFVaMlJvSmJIcmpSMHc2cEpoSDNnQXZ3T0IwSG5RTk84MDVEdkFyT0dvYXJrYmtfcGhfQzZRenVRRjBEakxPWlZiMHVvTEdZcjVLN25KSTU2X0JoaVRsSEdTa2RVTXVwYlpaUTRFcVNuYThObjZLVkdjbncySnoyZ3ZLdEhQVjBzSlVBakFRV0tmbUV6YWdDNndEUXlfd2tv0gHkAUFVX3lxTE1iN3Z0QjlmeGF2M2xiNjlZaEJ1R1BITGw5QkhINk1ZZ0Utdm5JVV9pUkM2c09LZWVRMHdPYWdyVElCWmpxazBMWXE2OFllVGVPMURaaWxJTUl6ZGFnNUlELUxmaUxnLWhfaXh4SjlrNG91TjJBWm9yMVptQVk4Zkx0elhocXk5RXpSeUtvZnVMOFdwUndNMnBRZEltR016UVNsRjBWT21JQ1FyZlhTODVBVU1mc0tseGY4RFRSSENZRWdWWHRaTGhrTXVQYXNkTW8wZEFIV1d5UHZyNWhpOXhoZmw0cw?oc=5",
-   "tarih": "2026-12-12T08:00:00+00:00",
+   "yer": "İzmit Körfezi",
+   "bolge": "Marmara",
+   "lat": 40.76,
+   "lon": 29.85,
+   "baslik": "Palamut bitti, çinekop bolluğu başladı",
+   "kaynak": "En Kocaeli",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNHZ0N2JEVFpzRUJsbVdNUE9qRzVIOXB6bVVYcEt5YnhtYkJadnlCNE5rLUZreUF3a20yQXZlYTJBLVJHaC1PYlNNbjJXSi1xb2hBcXdCVDZPLWVwZHFWU0VyWi1NeC1JX2F3RW4wa0tNX3lyN0RoekhtZUswUGZ0VkxDMDLSAYoBQVVfeXFMT0ZCRF9rMzFMdDZWYzMyaWM2WGxBb0J5a21fTXhMdVAtalpqSktiTlVPYUcwZmQyZ1BHdnJTUmxYbVBUVUt4RWdSb2xBcE9RMDEtbExmTUVsMEJhczdHYjk2MVZ3bElHRVhMVUpCU1VIT2pmbW9YYkZsM2VDRTBnX3Y2UnlNX1JBYUV3?oc=5",
+   "tarih": "2026-12-13T08:00:00+00:00",
    "tur": "av"
   }
  ]
