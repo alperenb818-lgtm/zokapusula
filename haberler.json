@@ -1,6 +1,20 @@
 {
- "guncellendi": "2026-12-27T01:22:50.071009+00:00",
+ "guncellendi": "2026-12-27T04:07:20.876525+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "Hamsi"
+   ],
+   "yer": "Rize",
+   "bolge": "Karadeniz",
+   "lat": 41.03,
+   "lon": 40.52,
+   "baslik": "Rize'de hamsi bereketi: İki ton balık üç saatte tükendi",
+   "kaynak": "Havadis",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPREdTRnZCTTRjNEJxbW1EMG1yUHQ4SlBYV09taWVVVDFzRHcxLWttc01xMFRhWFFYaUdONjA4T181OEdyY3d1dmRveUZxSDRTNnBhNnJWczMyT2NkeEpKbHpWN0llRm0zaFRiOXB2ekY2OW10MXQ5UXR5eW5peGJRM1kxYVEydUZNaWlMVjZjcnRBRDFJ?oc=5",
+   "tarih": "2026-12-26T13:44:53+00:00",
+   "tur": "av"
+  },
   {
    "baliklar": [
     "Lüfer"
@@ -54,7 +68,7 @@
    "baslik": "Sinop'ta yakalanan dev levrek 14 bin liraya satıldı",
    "kaynak": "Diken",
    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNlNkXzBmRERjSERpc1Fuc3A4RThOemctSTF1UzV4bFpma0ZoekthVEx3ZkVhVDRnUElnUFJ1R0VyakloUDAtdzJPT253YWZMMU9Gd0xNQkhJSFlUbTlyd1ZsanlzSFp0ajU3OTVpd3plRk1QUUZQSmN5TW5mUVpTd2Fn?oc=5",
-   "tarih": "2026-12-15T13:47:19+00:00",
+   "tarih": "2026-12-15T08:00:00+00:00",
    "tur": "av"
   },
   {
