@@ -1,4 +1,33 @@
 {
- "guncellendi": "2027-01-01T07:09:18.521125+00:00",
- "haberler": []
+ "guncellendi": "2027-01-01T17:33:41.858014+00:00",
+ "haberler": [
+  {
+   "baliklar": [
+    "Lüfer"
+   ],
+   "yer": "Zonguldak",
+   "bolge": "Karadeniz",
+   "lat": 41.46,
+   "lon": 31.79,
+   "baslik": "Yılbaşı gecesi denizde mesai yapan Zonguldaklı balıkçılar 300 kilo sarıkanat yakaladı",
+   "kaynak": "Son Dakika",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMUlaVkVmVUlWR3lnUUdsR3hlUlRKT1hnY3AyY1NjNC1WYjZpMHVvM1o0dTV3T2U2TDJPTmJaSmRDWTRmMHd0cjg5akgwd2tXN1pEQklwR1VJaURUaS1PcTZMRnpRekVrUmZldXZvMDFCYUR5ZXEwXzlVVVBzUkc2aTlvRFlWczJFa2F1Q2QxWUF6UHRsN2VfXzRKQdIBlwFBVV95cUxOdS1Cdm1iSkhnOXBVTmV2eDFGSTRQVmFNVGRJcGZ0MHptWXBkdzByRW5JOFZHLVpVSU1VdEJOVkoxRXJjOUg0cTZ3WVlnYmNneXhiNk53S2VHZUwyaDNWWTAyNVFKWGw3M2Q2aGNhVThtNXJvQ21xNC1KYmt4SlQwN0xBVW9ObV9fd3NNSnI4MzV2THVoOTNZ?oc=5",
+   "tarih": "2027-01-01T13:53:31+00:00",
+   "tur": "av"
+  },
+  {
+   "baliklar": [
+    "Lüfer"
+   ],
+   "yer": "Zonguldak",
+   "bolge": "Karadeniz",
+   "lat": 41.46,
+   "lon": 31.79,
+   "baslik": "2027'nin ilk gününde denizden sarıkanat bolluğu",
+   "kaynak": "Zonguldak Pusula Son Dakika Haberleri",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbWlKbHh1WkJWMHdhOS1Ka0JYajRkRWx6WTN2NkRtZy1YektvT0RWZTdJbVhrNmNCY1F3ZnFnUG9PNEVjajFSZWhVcTRLU3ZYVGg2dGpYVy0yRkdQR2NKRUdxUVNBR0VTMzRRaWJqNFVUOS1IbFVMQW16RFV1ZGtvMkdtT0ZVVmc?oc=5",
+   "tarih": "2027-01-01T12:47:00+00:00",
+   "tur": "av"
+  }
+ ]
 }
