@@ -1,6 +1,21 @@
 {
- "guncellendi": "2027-01-02T06:40:32.128718+00:00",
+ "guncellendi": "2027-01-02T16:23:45.432391+00:00",
  "haberler": [
+  {
+   "baliklar": [
+    "İstavrit",
+    "Mezgit"
+   ],
+   "yer": "Zonguldak",
+   "bolge": "Karadeniz",
+   "lat": 41.46,
+   "lon": 31.79,
+   "baslik": "Zonguldak Limanı’nda istavrit ve mezgit bolluğu",
+   "kaynak": "Şafak Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBwWTZROFJFam1KM2g4cDBIVjNFY0NLNWVVdEJXNXRWbU5lUlJlSGY2QXlsczgxT2s2R2RKV3NOTWo3ZHAxcTAxWUxtNXp0NUlpZm9WVHFzWi1fd2NlV0x0QWo2bnI1bUVyX0hqXzhnUXFuTFIxYzM5T0N2X3Yta1k?oc=5",
+   "tarih": "2027-01-02T10:44:00+00:00",
+   "tur": "av"
+  },
   {
    "baliklar": [
     "Lüfer"
